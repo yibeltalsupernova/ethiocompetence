@@ -80,11 +80,10 @@ function PrivacyPage() {
               you send through the app and the time it was sent.
             </li>
             <li>
-              <strong className="font-semibold text-foreground">Test payment records:</strong> the
-              Telebirr test transfer reference you submit, amount, submission time, review status,
-              and reviewer account. Only you and authorized approvers can see your transfer request.
-              Chapa demo upgrades also record an amount, status, and reference. No real payment is
-              charged, and the app does not collect card, bank, or wallet credentials.
+              <strong className="font-semibold text-foreground">Earlier test records:</strong> if
+              you previously submitted a test transfer or used a demo upgrade, its reference,
+              amount, time, and review status may remain associated with your account. Payments are
+              currently disabled, and no new payment details are collected.
             </li>
           </ul>
         </PolicySection>
@@ -95,7 +94,7 @@ function PrivacyPage() {
             <li>provide the study guide, unit checks, saved library, and practice exams;</li>
             <li>keep your progress and settings available across devices when you sign in;</li>
             <li>respond to questions, corrections, and support requests;</li>
-            <li>review test transfer requests, record demo exam-bank upgrades, and keep the service secure; and</li>
+            <li>keep the service secure; and</li>
             <li>understand overall site use, reliability, and performance.</li>
           </ul>
         </PolicySection>
@@ -137,8 +136,8 @@ function PrivacyPage() {
             </li>
           </ul>
           <p>
-            We do not sell your personal information. Because Telebirr and Chapa checkout is a demo,
-            no payment information is currently sent to either payment provider.
+            We do not sell your personal information. No payment information is currently sent to
+            payment providers.
           </p>
         </PolicySection>
 

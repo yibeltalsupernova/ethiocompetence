@@ -4,35 +4,65 @@ const mocks = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn() }));
 vi.mock("@/integrations/supabase/auth-middleware", () => ({ requireSupabaseAuth: {} }));
 vi.mock("@tanstack/react-start", () => ({
   createServerFn: () => {
-    let validate: (input: unknown) => unknown = input => input;
+    let validate: (input: unknown) => unknown = (input) => input;
     const builder = {
       middleware: () => builder,
-      inputValidator: (validator: (input: unknown) => unknown) => { validate = validator; return builder; },
-      handler: (callback: (args: unknown) => Promise<unknown>) => async (args: { data: unknown }) => callback({
-        data: validate(args.data),
-        context: { userId: "00000000-0000-4000-8000-000000000001", supabase: { rpc: mocks.rpc, from: mocks.from } },
-      }),
+      inputValidator: (validator: (input: unknown) => unknown) => {
+        validate = validator;
+        return builder;
+      },
+      handler: (callback: (args: unknown) => Promise<unknown>) => async (args: { data: unknown }) =>
+        callback({
+          data: validate(args.data),
+          context: {
+            userId: "00000000-0000-4000-8000-000000000001",
+            supabase: { rpc: mocks.rpc, from: mocks.from },
+          },
+        }),
     };
     return builder;
   },
 }));
-import { reviewTestTransferFn } from "@/lib/telebirr.functions";
+import {
+  listTestTransfersFn,
+  submitTestTransferFn,
+  reviewTestTransferFn,
+} from "@/lib/telebirr.functions";
 import { verifyDemoPaymentFn } from "@/lib/ethiocivil-server";
 
-describe("Telebirr test-only payment boundary", () => {
-  beforeEach(() => { vi.clearAllMocks(); });
-  it("routes test approval to atomic review without writing paid membership", async () => {
-    mocks.rpc.mockResolvedValue({ error: null });
-    await reviewTestTransferFn({ data: { id: "00000000-0000-4000-8000-000000000002", decision: "approved" } });
-    expect(mocks.rpc).toHaveBeenCalledWith("review_telebirr_test_transfer", { _id: "00000000-0000-4000-8000-000000000002", _decision: "approved" });
+describe("Payments temporarily disabled", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("blocks Chapa upgrades without writing receipts or membership", async () => {
+    await expect(verifyDemoPaymentFn({ data: { gateway: "Chapa" } })).rejects.toThrow(
+      "Payments are currently unavailable.",
+    );
     expect(mocks.from).not.toHaveBeenCalled();
   });
-  it("does not report success when approval permission is denied", async () => {
-    mocks.rpc.mockResolvedValue({ error: { message: "Approval access required" } });
-    await expect(reviewTestTransferFn({ data: { id: "00000000-0000-4000-8000-000000000002", decision: "approved" } })).rejects.toThrow("Approval access");
-  });
-  it("rejects Telebirr through the old automatic demo upgrade endpoint", async () => {
-    await expect(verifyDemoPaymentFn({ data: { gateway: "Telebirr" } })).rejects.toThrow();
+
+  it("blocks Telebirr submissions without saving a request", async () => {
+    await expect(submitTestTransferFn({ data: { reference: "TEST-PAUSED-001" } })).rejects.toThrow(
+      "Payments are currently unavailable.",
+    );
     expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("blocks transfer review without changing existing requests", async () => {
+    await expect(
+      reviewTestTransferFn({
+        data: { id: "00000000-0000-4000-8000-000000000002", decision: "approved" },
+      }),
+    ).rejects.toThrow("Payments are currently unavailable.");
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  it("blocks payment request listings", async () => {
+    await expect(listTestTransfersFn({ data: { scope: "mine" } })).rejects.toThrow(
+      "Payments are currently unavailable.",
+    );
+    expect(mocks.from).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
   });
 });

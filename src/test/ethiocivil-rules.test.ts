@@ -57,12 +57,12 @@ describe("EthioCivil Prep domain & security rules", () => {
     expect(isUnitUnlocked(5, [], false)).toBe(true);
   });
 
-  it("gates 50+ question mock exams behind premium access", () => {
-    expect(requiresPremiumForCount(10, false)).toBe(false);
-    expect(requiresPremiumForCount(20, false)).toBe(false);
-    expect(requiresPremiumForCount(50, false)).toBe(true);
-    expect(requiresPremiumForCount(200, false)).toBe(true);
-    expect(requiresPremiumForCount(200, true)).toBe(false);
+  it("allows every exam size without paid access while payments are paused", () => {
+    for (const count of [10, 20, 50, 100, 200] as const) {
+      expect(requiresPremiumForCount(count, false)).toBe(false);
+      expect(requiresPremiumForCount(count, true)).toBe(false);
+      expect(buildExamQuestions("Professional", count)).toHaveLength(count);
+    }
   });
 
   it("builds requested tier exam counts and computes duration and cluster breakdown", () => {

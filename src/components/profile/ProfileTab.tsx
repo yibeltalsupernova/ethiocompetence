@@ -4,14 +4,8 @@ import { Download, LogIn, LogOut, Mail } from "lucide-react";
 import { toast } from "sonner";
 import type { LanguagePref, ReaderTheme } from "@/data/framework";
 import type { StudyPrefsState, UserProfileState } from "@/hooks/use-ethiocivil-store";
-import {
-  PREMIUM_PRICE_ETB,
-  profileEditSchema,
-  supportMessageSchema,
-} from "@/lib/ethiocivil-engine";
+import { profileEditSchema, supportMessageSchema } from "@/lib/ethiocivil-engine";
 import { Switch } from "@/components/ui/switch";
-import { PaymentModal } from "@/components/exam/PaymentModal";
-import { TransferRequests } from "@/components/exam/TransferRequests";
 
 interface ProfileTabProps {
   user: UserProfileState;
@@ -28,7 +22,6 @@ interface ProfileTabProps {
     institution: string;
   }) => Promise<void>;
   onSendSupport: (message: string) => Promise<void>;
-  onUnlockPremium: (gateway: "Telebirr" | "Chapa") => Promise<void>;
   onOpenWizard: (step: 1 | 2) => void;
   onSignOut: () => Promise<void>;
 }
@@ -43,13 +36,11 @@ export function ProfileTab({
   onUpdatePrefs,
   onSaveProfile,
   onSendSupport,
-  onUnlockPremium,
   onOpenWizard,
   onSignOut,
 }: ProfileTabProps) {
   const [editOpen, setEditOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [paymentOpen, setPaymentOpen] = useState(false);
 
   const [fullName, setFullName] = useState(user.name);
   const [fullNameAm, setFullNameAm] = useState(user.nameAm);
@@ -99,8 +90,7 @@ export function ProfileTab({
             <div className="truncate text-sm font-bold">{user.name}</div>
             <div className="truncate text-xs text-muted-foreground">{user.nameAm}</div>
             <div className="mt-0.5 truncate text-[11px] font-medium text-primary">
-              {isSignedIn ? (userEmail ?? "Signed in") : "Stored on this device"} ·{" "}
-              {user.isPremium ? "Full Access" : "Free Plan"}
+              {isSignedIn ? (userEmail ?? "Signed in") : "Stored on this device"}
             </div>
           </div>
         </div>
@@ -186,16 +176,6 @@ export function ProfileTab({
           </div>
         </div>
 
-        {!user.isPremium && (
-          <button
-            type="button"
-            onClick={() => setPaymentOpen(true)}
-            className="flex w-full items-center justify-center rounded-xl bg-gold py-2.5 text-xs font-bold text-gold-foreground"
-          >
-            Unlock full exam bank ({PREMIUM_PRICE_ETB} ETB)
-          </button>
-        )}
-
         {canInstallPwa && (
           <button
             type="button"
@@ -260,8 +240,6 @@ export function ProfileTab({
           )}
         </div>
       </div>
-
-      {isSignedIn && <TransferRequests />}
 
       {editOpen && (
         <div
@@ -376,15 +354,6 @@ export function ProfileTab({
             </div>
           </form>
         </div>
-      )}
-
-      {paymentOpen && (
-        <PaymentModal
-          requestedCount={100}
-          isSignedIn={isSignedIn}
-          onUnlock={onUnlockPremium}
-          onClose={() => setPaymentOpen(false)}
-        />
       )}
     </div>
   );

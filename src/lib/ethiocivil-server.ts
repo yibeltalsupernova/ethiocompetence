@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertPaymentsEnabled } from "@/lib/payment-availability";
 
 const demoPaymentSchema = z.object({
   gateway: z.literal("Chapa"),
@@ -15,6 +16,7 @@ export const verifyDemoPaymentFn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => demoPaymentSchema.parse(input))
   .handler(async ({ data, context }) => {
+    assertPaymentsEnabled();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const reference = `DEMO-${data.gateway.toUpperCase()}-${Date.now()}`;
 

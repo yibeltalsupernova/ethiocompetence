@@ -198,8 +198,6 @@ function EthioCivilApp() {
             />
           ) : store.state.activeTab === "exam" ? (
             <ExamTab
-              isPremium={store.state.user.isPremium}
-              isSignedIn={Boolean(store.authUser)}
               examConfig={store.state.examConfig}
               examSession={store.state.examSession}
               lastExamResult={store.state.lastExamResult}
@@ -208,8 +206,9 @@ function EthioCivilApp() {
               onUpdateSession={(sess) =>
                 store.updateState((prev) => ({ ...prev, examSession: sess }))
               }
-              onFinishExam={(res, examLang, mode) => void store.recordExamResult(res, examLang, mode)}
-              onUnlockPremium={store.unlockPremiumDemo}
+              onFinishExam={(res, examLang, mode) =>
+                void store.recordExamResult(res, examLang, mode)
+              }
             />
           ) : store.state.activeTab === "saved" ? (
             <SavedTab
@@ -231,7 +230,6 @@ function EthioCivilApp() {
               onUpdatePrefs={store.updatePrefs}
               onSaveProfile={store.saveProfileEdit}
               onSendSupport={store.sendSupportMessage}
-              onUnlockPremium={store.unlockPremiumDemo}
               onOpenWizard={store.openWizard}
               onSignOut={store.signOut}
             />

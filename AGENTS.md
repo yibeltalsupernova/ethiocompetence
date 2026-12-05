@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,11 +28,14 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Architecture Decisions
 
 - **Android-first PWA shell with Cloud + Offline Guest state (`src/hooks/use-ethiocivil-store.ts`)**: Signed-in users sync study progress, highlights, bookmarks, notes, exam history, and support messages to Lovable Cloud with per-user RLS; guest visitors use offline localStorage without blocking preview access.
-- **Server-side premium guard (`src/lib/ethiocivil-server.ts` + DB trigger)**: Client updates to `profiles.is_premium` are rejected by a Postgres trigger; only Chapa retains the authenticated demo upgrade, while Telebirr test submissions never grant paid membership.
+- **Server-side premium guard (`src/lib/ethiocivil-server.ts` + DB trigger)**: Client updates to `profiles.is_premium` are rejected by a Postgres trigger; payment endpoints are paused via the shared availability guard without altering historical membership.
 - **Manual Telebirr test review**: Keep test requests separate from real receipts, with owner-scoped reads, protected `user_roles` approvers, and an atomic pending-only review function; test records must never be treated as verified provider payments.
 - **Pure quiz & exam domain engine (`src/lib/ethiocivil-engine.ts`)**: Keep quiz-gate evaluation, exam generation, timing, scoring, and Zod input validation in pure functions so rules stay directly unit-testable.
+
+- **Temporary payment pause**: Keep payment availability in a shared browser-safe module; exam access ignores premium while paused, payment UI is unmounted, and all payment server functions reject before accessing records, preserving history for later restoration.

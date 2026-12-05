@@ -6,6 +6,7 @@ import {
   type LanguagePref,
 } from "@/data/framework";
 import { QUESTION_BANK, type CompetencyQuestion } from "@/data/questions";
+import { PAYMENTS_ENABLED } from "@/lib/payment-availability";
 
 export const QUIZ_PASS_THRESHOLD_PCT = 70;
 export const PREMIUM_MIN_QUESTIONS = 50;
@@ -46,7 +47,7 @@ export function isUnitUnlocked(
 }
 
 export function requiresPremiumForCount(count: ExamQuestionCount, isPremium: boolean): boolean {
-  return count >= PREMIUM_MIN_QUESTIONS && !isPremium;
+  return PAYMENTS_ENABLED && count >= PREMIUM_MIN_QUESTIONS && !isPremium;
 }
 
 export function buildMiniQuizQuestions(unitId: string): CompetencyQuestion[] {
@@ -141,14 +142,26 @@ export const profileEditSchema = z.object({
   fullName: z.string().trim().min(1, "Full name is required").max(120, "Name is too long"),
   fullNameAm: z.string().trim().min(1, "Amharic name is required").max(120, "Name is too long"),
   phone: z.string().trim().max(30, "Phone number is too long"),
-  institution: z.string().trim().min(1, "Institution is required").max(160, "Institution is too long"),
+  institution: z
+    .string()
+    .trim()
+    .min(1, "Institution is required")
+    .max(160, "Institution is too long"),
 });
 
 export const noteInputSchema = z.object({
-  title: z.string().trim().max(160, "Title is too long").transform((v) => v || "Study Note"),
+  title: z
+    .string()
+    .trim()
+    .max(160, "Title is too long")
+    .transform((v) => v || "Study Note"),
   body: z.string().trim().min(1, "Please enter note text.").max(4000, "Note is too long"),
 });
 
 export const supportMessageSchema = z.object({
-  message: z.string().trim().min(1, "Please write a message first.").max(2000, "Message is too long"),
+  message: z
+    .string()
+    .trim()
+    .min(1, "Please write a message first.")
+    .max(2000, "Message is too long"),
 });

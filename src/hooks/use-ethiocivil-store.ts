@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,7 +22,6 @@ import {
   type ExamQuestionInstance,
   type ExamResultSummary,
 } from "@/lib/ethiocivil-engine";
-import { verifyDemoPaymentFn } from "@/lib/ethiocivil-server";
 
 export interface StudyHighlight {
   id: string;
@@ -179,7 +177,6 @@ function writeLocalState(next: EthioCivilState) {
 
 export function useEthioCivilStore() {
   const queryClient = useQueryClient();
-  const verifyDemoPayment = useServerFn(verifyDemoPaymentFn);
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [cloudLoading, setCloudLoading] = useState(false);
@@ -221,7 +218,9 @@ export function useEthioCivilStore() {
             .limit(200),
           supabase
             .from("exam_attempts")
-            .select("id, job_tier, correct_count, total_questions, score_pct, cluster_stats, completed_at")
+            .select(
+              "id, job_tier, correct_count, total_questions, score_pct, cluster_stats, completed_at",
+            )
             .eq("user_id", user.id)
             .order("completed_at", { ascending: false })
             .limit(20),
@@ -461,10 +460,12 @@ export function useEthioCivilStore() {
         ],
       }));
       if (authUser) {
-        await supabase.from("study_highlights").upsert(
-          { user_id: authUser.id, unit_id: unitId, paragraph_id: paragraphId, color, note: "" },
-          { onConflict: "user_id,paragraph_id" },
-        );
+        await supabase
+          .from("study_highlights")
+          .upsert(
+            { user_id: authUser.id, unit_id: unitId, paragraph_id: paragraphId, color, note: "" },
+            { onConflict: "user_id,paragraph_id" },
+          );
       }
       toast.success("Highlight saved");
     },
@@ -605,31 +606,6 @@ export function useEthioCivilStore() {
     [authUser, updateState],
   );
 
-  const unlockPremiumDemo = useCallback(
-    async (gateway: "Telebirr" | "Chapa") => {
-      if (gateway === "Telebirr") {
-        throw new Error("Telebirr test transfers require manual review and do not change paid membership.");
-      }
-      if (authUser) {
-        const res = await verifyDemoPayment({ data: { gateway } });
-        updateState((prev) => ({
-          ...prev,
-          user: { ...prev.user, isPremium: true },
-          examConfig: { ...prev.examConfig, questionCount: 50 },
-        }));
-        toast.success(`Full exam bank unlocked via ${res.gateway}.`);
-      } else {
-        updateState((prev) => ({
-          ...prev,
-          user: { ...prev.user, isPremium: true },
-          examConfig: { ...prev.examConfig, questionCount: 50 },
-        }));
-        toast.success(`Full exam bank unlocked on this device (${gateway}).`);
-      }
-    },
-    [authUser, updateState, verifyDemoPayment],
-  );
-
   const sendSupportMessage = useCallback(
     async (message: string) => {
       const at = new Date().toLocaleString();
@@ -708,7 +684,6 @@ export function useEthioCivilStore() {
     deleteNote,
     saveProfileEdit,
     recordExamResult,
-    unlockPremiumDemo,
     sendSupportMessage,
     finishOnboarding,
     openWizard,

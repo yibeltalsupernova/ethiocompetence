@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Clock, Flag, Lightbulb, Lock } from "lucide-react";
+import { Clock, Flag, Lightbulb } from "lucide-react";
 import type { ExamMode, ExamQuestionCount, JobTier, LanguagePref } from "@/data/framework";
 import type { ActiveExamSession, ExamConfig } from "@/hooks/use-ethiocivil-store";
 import {
@@ -7,14 +7,10 @@ import {
   calculateExamDurationSec,
   evaluateExamSession,
   formatSeconds,
-  requiresPremiumForCount,
   type ExamResultSummary,
 } from "@/lib/ethiocivil-engine";
-import { PaymentModal } from "./PaymentModal";
 
 interface ExamTabProps {
-  isPremium: boolean;
-  isSignedIn: boolean;
   examConfig: ExamConfig;
   examSession: ActiveExamSession | null;
   lastExamResult: ExamResultSummary | null;
@@ -22,7 +18,6 @@ interface ExamTabProps {
   onUpdateConfig: (partial: Partial<ExamConfig>) => void;
   onUpdateSession: (session: ActiveExamSession | null) => void;
   onFinishExam: (result: ExamResultSummary, lang: LanguagePref, mode: ExamMode) => void;
-  onUnlockPremium: (gateway: "Telebirr" | "Chapa") => Promise<void>;
 }
 
 const TIER_OPTIONS: Array<{ id: JobTier; label: string }> = [
@@ -35,8 +30,6 @@ const TIER_OPTIONS: Array<{ id: JobTier; label: string }> = [
 const QUESTION_COUNTS: ExamQuestionCount[] = [10, 20, 50, 100, 200];
 
 export function ExamTab({
-  isPremium,
-  isSignedIn,
   examConfig,
   examSession,
   lastExamResult,
@@ -44,9 +37,7 @@ export function ExamTab({
   onUpdateConfig,
   onUpdateSession,
   onFinishExam,
-  onUnlockPremium,
 }: ExamTabProps) {
-  const [paymentCount, setPaymentCount] = useState<number | null>(null);
   const [resultModal, setResultModal] = useState<ExamResultSummary | null>(null);
 
   function finishSession(session: ActiveExamSession) {
@@ -74,18 +65,10 @@ export function ExamTab({
   }, [examSession]);
 
   function handleSelectCount(cnt: ExamQuestionCount) {
-    if (requiresPremiumForCount(cnt, isPremium)) {
-      setPaymentCount(cnt);
-      return;
-    }
     onUpdateConfig({ questionCount: cnt });
   }
 
   function handleStartExam() {
-    if (requiresPremiumForCount(examConfig.questionCount, isPremium)) {
-      setPaymentCount(examConfig.questionCount);
-      return;
-    }
     const questions = buildExamQuestions(examConfig.jobTier, examConfig.questionCount);
     const durationSec = calculateExamDurationSec(examConfig.questionCount);
     onUpdateSession({
@@ -133,9 +116,7 @@ export function ExamTab({
                 onUpdateSession({ ...examSession, flagged: nextFlagged });
               }}
               className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 font-bold ${
-                isFlagged
-                  ? "bg-gold-soft text-gold-text"
-                  : "bg-surface-muted text-muted-foreground"
+                isFlagged ? "bg-gold-soft text-gold-text" : "bg-surface-muted text-muted-foreground"
               }`}
             >
               <Flag className="h-3 w-3" /> {isFlagged ? "Flagged" : "Flag"}
@@ -183,7 +164,8 @@ export function ExamTab({
               const isSelected = picked === idx;
               const showFeedback = examSession.mode === "practice" && picked !== undefined;
               const isCorrectOpt = idx === qContent.answer;
-              let btnStyle = "border-border bg-surface-muted text-foreground hover:border-primary/60";
+              let btnStyle =
+                "border-border bg-surface-muted text-foreground hover:border-primary/60";
               if (showFeedback) {
                 if (isCorrectOpt) {
                   btnStyle = "border-success bg-success text-success-foreground";
@@ -281,15 +263,6 @@ export function ExamTab({
             <div className="text-[11px] font-semibold text-gold">Practice Exam · ፈተና</div>
             <h2 className="text-base font-bold">Behavioral Competency Exam</h2>
           </div>
-          <span
-            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-              isPremium
-                ? "bg-gold text-gold-foreground"
-                : "bg-brand-hero-foreground/15 text-brand-hero-foreground"
-            }`}
-          >
-            {isPremium ? "Full Access" : "Free Plan"}
-          </span>
         </div>
         <p className="mt-1 text-xs text-brand-hero-muted">
           Choose your job tier and exam format. Covers Work, People, Results, and Assessment
@@ -320,11 +293,9 @@ export function ExamTab({
       <div className="space-y-2 rounded-2xl border border-border bg-card p-3.5">
         <div className="flex justify-between text-xs font-bold">
           <span>2. Number of Questions / የጥያቄ ብዛት</span>
-          <span className="text-[10px] text-gold-text">50–200 Qs: Premium Pack</span>
         </div>
         <div className="grid grid-cols-5 gap-1.5">
           {QUESTION_COUNTS.map((cnt) => {
-            const locked = requiresPremiumForCount(cnt, isPremium);
             return (
               <button
                 key={cnt}
@@ -337,7 +308,6 @@ export function ExamTab({
                 }`}
               >
                 <span>{cnt}</span>
-                {locked && <Lock className="mt-0.5 h-2.5 w-2.5 text-gold-text" />}
               </button>
             );
           })}
@@ -429,15 +399,6 @@ export function ExamTab({
             View Cluster Breakdown &amp; Score
           </button>
         </div>
-      )}
-
-      {paymentCount !== null && (
-        <PaymentModal
-          requestedCount={paymentCount}
-          isSignedIn={isSignedIn}
-          onUnlock={onUnlockPremium}
-          onClose={() => setPaymentCount(null)}
-        />
       )}
 
       {resultModal && (
