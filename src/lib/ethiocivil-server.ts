@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const demoPaymentSchema = z.object({
-  gateway: z.enum(["Telebirr", "Chapa"]),
+  gateway: z.literal("Chapa"),
 });
 
 /**

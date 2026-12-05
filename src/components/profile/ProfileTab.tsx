@@ -11,6 +11,7 @@ import {
 } from "@/lib/ethiocivil-engine";
 import { Switch } from "@/components/ui/switch";
 import { PaymentModal } from "@/components/exam/PaymentModal";
+import { TransferRequests } from "@/components/exam/TransferRequests";
 
 interface ProfileTabProps {
   user: UserProfileState;
@@ -259,6 +260,8 @@ export function ProfileTab({
           )}
         </div>
       </div>
+
+      {isSignedIn && <TransferRequests />}
 
       {editOpen && (
         <div

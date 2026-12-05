@@ -80,10 +80,11 @@ function PrivacyPage() {
               you send through the app and the time it was sent.
             </li>
             <li>
-              <strong className="font-semibold text-foreground">Demo upgrade records:</strong> the
-              selected Telebirr or Chapa option, amount, status, and demo reference. Checkout is
-              currently a preview, no real payment is charged, and the app does not collect card,
-              bank, or wallet credentials.
+              <strong className="font-semibold text-foreground">Test payment records:</strong> the
+              Telebirr test transfer reference you submit, amount, submission time, review status,
+              and reviewer account. Only you and authorized approvers can see your transfer request.
+              Chapa demo upgrades also record an amount, status, and reference. No real payment is
+              charged, and the app does not collect card, bank, or wallet credentials.
             </li>
           </ul>
         </PolicySection>
@@ -94,7 +95,7 @@ function PrivacyPage() {
             <li>provide the study guide, unit checks, saved library, and practice exams;</li>
             <li>keep your progress and settings available across devices when you sign in;</li>
             <li>respond to questions, corrections, and support requests;</li>
-            <li>record demo exam-bank upgrades and keep the service secure; and</li>
+            <li>review test transfer requests, record demo exam-bank upgrades, and keep the service secure; and</li>
             <li>understand overall site use, reliability, and performance.</li>
           </ul>
         </PolicySection>

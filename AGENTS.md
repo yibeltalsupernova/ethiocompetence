@@ -32,5 +32,6 @@ use the editor.
 ## Architecture Decisions
 
 - **Android-first PWA shell with Cloud + Offline Guest state (`src/hooks/use-ethiocivil-store.ts`)**: Signed-in users sync study progress, highlights, bookmarks, notes, exam history, and support messages to Lovable Cloud with per-user RLS; guest visitors use offline localStorage without blocking preview access.
-- **Server-side premium guard (`src/lib/ethiocivil-server.ts` + DB trigger)**: Client updates to `profiles.is_premium` are rejected by a Postgres trigger; demo payment upgrades run through an authenticated `createServerFn` that logs a receipt before updating premium status.
+- **Server-side premium guard (`src/lib/ethiocivil-server.ts` + DB trigger)**: Client updates to `profiles.is_premium` are rejected by a Postgres trigger; only Chapa retains the authenticated demo upgrade, while Telebirr test submissions never grant paid membership.
+- **Manual Telebirr test review**: Keep test requests separate from real receipts, with owner-scoped reads, protected `user_roles` approvers, and an atomic pending-only review function; test records must never be treated as verified provider payments.
 - **Pure quiz & exam domain engine (`src/lib/ethiocivil-engine.ts`)**: Keep quiz-gate evaluation, exam generation, timing, scoring, and Zod input validation in pure functions so rules stay directly unit-testable.

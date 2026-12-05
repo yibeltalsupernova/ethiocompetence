@@ -607,6 +607,9 @@ export function useEthioCivilStore() {
 
   const unlockPremiumDemo = useCallback(
     async (gateway: "Telebirr" | "Chapa") => {
+      if (gateway === "Telebirr") {
+        throw new Error("Telebirr test transfers require manual review and do not change paid membership.");
+      }
       if (authUser) {
         const res = await verifyDemoPayment({ data: { gateway } });
         updateState((prev) => ({

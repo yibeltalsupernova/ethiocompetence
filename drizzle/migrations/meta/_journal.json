@@ -8,6 +8,13 @@
       "when": 1796474022292,
       "tag": "0000_create_ethiocivil_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796479131279,
+      "tag": "0001_telebirr_test_manual_approval",
+      "breakpoints": true
     }
   ]
 }
