@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Clock, Flag, Lightbulb, Lock, Star } from "lucide-react";
+import { Clock, Flag, Lightbulb, Lock } from "lucide-react";
 import type { ExamMode, ExamQuestionCount, JobTier, LanguagePref } from "@/data/framework";
 import type { ActiveExamSession, ExamConfig } from "@/hooks/use-ethiocivil-store";
 import {
@@ -169,9 +169,9 @@ export function ExamTab({
           })}
         </div>
 
-        <div className="space-y-3 rounded-3xl border border-border bg-card p-4 shadow-sm">
-          <div className="text-[10px] font-bold text-muted-foreground uppercase">
-            Cluster: {q.cluster} • Tier: {q.tier}
+        <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
+          <div className="text-[11px] font-medium text-muted-foreground">
+            {q.cluster} · {q.tier}
           </div>
           <p className="text-sm leading-snug font-bold">{qContent.q}</p>
           {examSession.lang === "bilingual" && (
@@ -254,9 +254,9 @@ export function ExamTab({
               <button
                 type="button"
                 onClick={() => finishSession(examSession)}
-                className="rounded-xl bg-gold px-4 py-2 text-xs font-extrabold text-gold-foreground"
+                className="rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground"
               >
-                Finish Exam ✓
+                Finish exam
               </button>
             )}
           </div>
@@ -265,9 +265,9 @@ export function ExamTab({
         <button
           type="button"
           onClick={() => finishSession(examSession)}
-          className="w-full rounded-xl py-2 text-xs font-bold text-danger-text"
+          className="w-full rounded-xl py-2 text-xs font-semibold text-danger-text"
         >
-          Submit &amp; End Exam Now
+          End exam and view score
         </button>
       </div>
     );
@@ -275,27 +275,25 @@ export function ExamTab({
 
   return (
     <div className="space-y-3">
-      <div className="hero-gradient rounded-2xl p-4 shadow">
+      <div className="hero-gradient rounded-2xl border-t-2 border-gold p-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <span className="text-[10px] font-bold tracking-wider text-gold uppercase">
-              Mock Exam Simulator • ፈተና ውሰድ
-            </span>
-            <h2 className="text-base font-extrabold">Behavioral Competency Exam</h2>
+            <div className="text-[11px] font-semibold text-gold">Practice Exam · ፈተና</div>
+            <h2 className="text-base font-bold">Behavioral Competency Exam</h2>
           </div>
           <span
-            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold ${
+            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
               isPremium
                 ? "bg-gold text-gold-foreground"
                 : "bg-brand-hero-foreground/15 text-brand-hero-foreground"
             }`}
           >
-            {isPremium && <Star className="h-3 w-3" />} {isPremium ? "PREMIUM" : "FREE TIER"}
+            {isPremium ? "Full Access" : "Free Plan"}
           </span>
         </div>
-        <p className="mt-1 text-[11px] text-brand-hero-muted">
-          Select your Job Tier below before starting. Questions span Work, People, Results &amp;
-          Assessment Principles.
+        <p className="mt-1 text-xs text-brand-hero-muted">
+          Choose your job tier and exam format. Covers Work, People, Results, and Assessment
+          Principles.
         </p>
       </div>
 
@@ -405,9 +403,9 @@ export function ExamTab({
       <button
         type="button"
         onClick={handleStartExam}
-        className="hero-gradient w-full rounded-2xl py-3.5 text-sm font-extrabold shadow-lg transition hover:opacity-95"
+        className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-95"
       >
-        Start Exam ({examConfig.jobTier} • {examConfig.questionCount} Qs) →
+        Start exam ({examConfig.jobTier}, {examConfig.questionCount} Qs)
       </button>
 
       {lastExamResult && (

@@ -5,9 +5,8 @@ import {
   Bookmark,
   ClipboardCheck,
   Download,
-  Settings2,
+  SlidersHorizontal,
   User,
-  Wifi,
   WifiOff,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -28,11 +27,11 @@ interface BeforeInstallPromptEvent extends Event {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "EthioCivil Prep / የሲቪል ሰርቪስ ብቃት — Android Study & Exam App" },
+      { title: "EthioCivil Prep / የሲቪል ሰርቪስ ብቃት" },
       {
         name: "description",
         content:
-          "Master all 16 FDRE Civil Service Behavioral Competency Framework units in Amharic & English with >70% gated quizzes and tier-based mock exams.",
+          "Amharic & English study guide, unit checks, and practice exams for all 16 FDRE Civil Service Behavioral Competency units.",
       },
       {
         property: "og:title",
@@ -41,7 +40,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Bilingual Amharic & English study reader, unit quizzes, and mock exams for Ethiopian Civil Service behavioral competency readiness.",
+          "Amharic & English study guide, unit checks, and practice exams for the Ethiopian Civil Service Behavioral Competency Framework.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -53,27 +52,10 @@ export const Route = createFileRoute("/")({
 function EthioCivilApp() {
   const store = useEthioCivilStore();
   const [isOnline, setIsOnline] = useState(true);
-  const [eatClock, setEatClock] = useState("EAT");
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
     setIsOnline(navigator.onLine);
-    const updateClock = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat("en-US", {
-          timeZone: "Africa/Addis_Ababa",
-          hour: "numeric",
-          minute: "2-digit",
-          hour12: true,
-        }).format(new Date());
-        setEatClock(`${formatted} EAT`);
-      } catch {
-        setEatClock("EAT");
-      }
-    };
-    updateClock();
-    const clockTimer = window.setInterval(updateClock, 30_000);
-
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
     const onBeforeInstall = (e: Event) => {
@@ -86,7 +68,6 @@ function EthioCivilApp() {
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
 
     return () => {
-      window.clearInterval(clockTimer);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
@@ -109,7 +90,7 @@ function EthioCivilApp() {
       idx >= 0 &&
       !isUnitUnlocked(idx, store.state.user.completedUnits, store.state.prefs.quizGateEnabled)
     ) {
-      toast.error("Unlock previous unit quiz first or disable Quiz Gate.");
+      toast.error("Pass the previous unit check first, or turn off unit checks in Profile.");
       return;
     }
     store.selectUnit(unitId);
@@ -125,42 +106,67 @@ function EthioCivilApp() {
 
   const lang = store.state.prefs.language;
   const navItems: Array<{ id: ActiveTab; label: string; icon: typeof BookOpen }> = [
-    { id: "study", label: lang === "am" ? "ጥናት" : lang === "en" ? "Study" : "Study/ጥናት", icon: BookOpen },
-    { id: "exam", label: lang === "am" ? "ፈተና" : lang === "en" ? "Exam" : "Exam/ፈተና", icon: ClipboardCheck },
+    { id: "study", label: lang === "am" ? "ጥናት" : "Study", icon: BookOpen },
+    { id: "exam", label: lang === "am" ? "ፈተና" : "Exam", icon: ClipboardCheck },
     { id: "saved", label: lang === "am" ? "የተቀመጡ" : "Saved", icon: Bookmark },
     { id: "profile", label: lang === "am" ? "መገለጫ" : "Profile", icon: User },
   ];
 
+  const activeTitle = !store.state.onboarded
+    ? "EthioCivil Prep"
+    : store.state.activeTab === "study"
+      ? lang === "am"
+        ? "ጥናት"
+        : "Study"
+      : store.state.activeTab === "exam"
+        ? lang === "am"
+          ? "ፈተና"
+          : "Exam"
+        : store.state.activeTab === "saved"
+          ? lang === "am"
+            ? "የተቀመጡ"
+            : "Saved"
+          : lang === "am"
+            ? "መገለጫ"
+            : "Profile";
+
   return (
-    <div className="android-backdrop flex w-full items-center justify-center sm:p-4">
+    <div className="android-backdrop flex w-full justify-center sm:py-4">
       <div
-        className={`android-shell ${themeClass} relative flex h-[100dvh] w-full flex-col overflow-hidden sm:h-[min(880px,94dvh)] sm:max-w-[430px] sm:rounded-[34px] sm:border sm:border-border/60 sm:shadow-2xl`}
+        className={`android-shell ${themeClass} relative flex h-[100dvh] w-full flex-col overflow-hidden sm:h-[calc(100dvh-2rem)] sm:max-w-[480px] sm:rounded-2xl sm:border sm:border-border sm:shadow-lg`}
       >
-        <header className="flex shrink-0 items-center justify-between border-b border-border/60 bg-card/85 px-4 py-2.5 text-[11px] font-semibold backdrop-blur">
-          <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary text-[10px] font-extrabold text-primary-foreground">
+        <header className="flex h-14 shrink-0 items-center justify-between border-b border-border/70 bg-card px-4">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-[11px] font-bold text-primary-foreground">
               ብቃት
             </span>
-            <span className="font-extrabold tracking-tight">EthioCivil Prep</span>
+            <span className="text-[15px] font-bold tracking-tight">{activeTitle}</span>
           </div>
-          <div className="flex items-center gap-2 text-muted-foreground">
+          <div className="flex items-center gap-2">
+            {!isOnline && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold-soft px-2 py-0.5 text-[11px] font-medium text-gold-text">
+                <WifiOff className="h-3 w-3" /> Offline
+              </span>
+            )}
             {installPrompt && (
               <button
                 type="button"
                 onClick={() => void handleInstallPwa()}
-                className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[10px] font-bold text-success-text"
+                className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-muted px-2.5 py-1 text-xs font-medium text-foreground"
               >
                 <Download className="h-3 w-3" /> Install
               </button>
             )}
-            <span className="inline-flex items-center gap-1 text-[10px]">
-              {isOnline ? (
-                <Wifi className="h-3 w-3 text-success-text" />
-              ) : (
-                <WifiOff className="h-3 w-3 text-gold-text" />
-              )}
-              <span>{eatClock}</span>
-            </span>
+            {store.state.onboarded && (
+              <button
+                type="button"
+                aria-label="Study preferences"
+                onClick={() => store.openWizard(2)}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition hover:bg-surface-muted hover:text-foreground"
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </header>
 
@@ -235,7 +241,7 @@ function EthioCivilApp() {
         {store.state.onboarded && (
           <nav
             aria-label="Primary navigation"
-            className="safe-bottom grid shrink-0 grid-cols-5 gap-1 border-t border-border bg-card px-2 pt-1.5"
+            className="safe-bottom grid shrink-0 grid-cols-4 border-t border-border bg-card px-2 pt-1.5"
           >
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -245,25 +251,21 @@ function EthioCivilApp() {
                   key={item.id}
                   type="button"
                   onClick={() => store.updateState((prev) => ({ ...prev, activeTab: item.id }))}
-                  className={`flex flex-col items-center justify-center rounded-2xl py-1.5 text-[10px] font-semibold transition ${
-                    active
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
+                  className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-medium transition ${
+                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <Icon className="mb-0.5 h-4 w-4" />
-                  <span className="truncate">{item.label}</span>
+                  <span
+                    className={`flex h-7 w-14 items-center justify-center rounded-full transition ${
+                      active ? "bg-accent text-primary" : ""
+                    }`}
+                  >
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={active ? 2.25 : 1.75} />
+                  </span>
+                  <span className={active ? "font-semibold" : ""}>{item.label}</span>
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => store.openWizard(2)}
-              className="flex flex-col items-center justify-center rounded-2xl py-1.5 text-[10px] font-semibold text-gold-text transition hover:bg-gold-soft/60"
-            >
-              <Settings2 className="mb-0.5 h-4 w-4" />
-              <span>{lang === "am" ? "ምርጫ" : "Setup"}</span>
-            </button>
           </nav>
         )}
       </div>

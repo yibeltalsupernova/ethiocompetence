@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Mail, ShieldCheck, Smartphone } from "lucide-react";
+import { ChevronRight, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import type { DailyGoalMin, LanguagePref, ReaderTheme } from "@/data/framework";
 import type { StudyPrefsState } from "@/hooks/use-ethiocivil-store";
+import { Switch } from "@/components/ui/switch";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 
 interface OnboardingViewProps {
@@ -32,10 +33,10 @@ export function OnboardingView({
   const [fullName, setFullName] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function handleOAuth(provider: "google" | "lovable") {
+  async function handleGoogleSignIn() {
     setBusy(true);
     try {
-      const result = await lovable.auth.signInWithOAuth(provider, {
+      const result = await lovable.auth.signInWithOAuth("google", {
         redirect_uri: window.location.origin,
       });
       if (result.error) {
@@ -84,7 +85,7 @@ export function OnboardingView({
           toast.error(error.message);
           return;
         }
-        toast.success("Signed in to cloud sync");
+        toast.success("Welcome back");
         onSetStep(2);
       }
     } finally {
@@ -95,51 +96,41 @@ export function OnboardingView({
   if (step === 1) {
     return (
       <div className="space-y-4 py-2">
-        <div className="hero-gradient relative overflow-hidden rounded-3xl p-5 shadow-lg">
-          <div className="pointer-events-none absolute -top-8 -right-8 h-28 w-28 rounded-full bg-gold/20" />
+        <div className="hero-gradient rounded-2xl border-t-4 border-gold p-5 shadow-sm">
           <div className="mb-3 flex items-center gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold text-xl font-extrabold text-gold-foreground shadow">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold text-lg font-bold text-gold-foreground">
               ብቃት
             </div>
             <div>
-              <div className="text-[11px] font-bold tracking-wider text-gold uppercase">
-                FDRE Civil Service • Meskerem 2017
+              <div className="text-[11px] font-semibold text-gold">
+                FDRE Civil Service · Meskerem 2017
               </div>
-              <h1 className="text-xl leading-tight font-extrabold">EthioCivil Prep</h1>
+              <h1 className="text-xl leading-tight font-bold tracking-tight">EthioCivil Prep</h1>
               <div className="text-xs font-medium text-brand-hero-muted">
                 የባህርያዊ ብቃት ማዕቀፍ ጥናት እና ፈተና
               </div>
             </div>
           </div>
-          <p className="text-xs leading-relaxed text-brand-hero-muted">
-            Structured bilingual study reader, &gt;70% gated unit quizzes, and tier-selectable mock
-            exams across all 16 behavioral competency units.
+          <p className="text-[13px] leading-relaxed text-brand-hero-muted">
+            Read all 16 behavioral competency units in Amharic and English, check your mastery after
+            each section, and practice by job tier.
           </p>
         </div>
 
-        <div className="space-y-3 rounded-3xl border border-border bg-card p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold">Sign In / መግቢያ</h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-0.5 text-[10px] font-semibold text-success-text">
-              <Smartphone className="h-3 w-3" /> Android PWA
-            </span>
+        <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
+          <div>
+            <h2 className="text-sm font-bold">Sign in / መግቢያ</h2>
+            <p className="text-xs text-muted-foreground">
+              Save your highlights, notes, and exam scores across devices.
+            </p>
           </div>
 
-          <div className="space-y-2">
-            <GoogleSignInButton disabled={busy} onClick={() => void handleOAuth("google")} />
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void handleOAuth("lovable")}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-secondary px-3 text-sm font-medium text-secondary-foreground transition hover:border-primary/50 active:scale-[0.99] disabled:opacity-50"
-            >
-              <ShieldCheck className="h-4 w-4 text-primary" />
-              <span>Continue with Lovable</span>
-            </button>
-          </div>
+          <GoogleSignInButton disabled={busy} onClick={() => void handleGoogleSignIn()} />
 
-          <div className="relative py-1 text-center text-[11px] text-muted-foreground">
-            <span className="bg-card px-2">or use email &amp; password</span>
+          <div className="flex items-center gap-3 py-0.5 text-[11px] text-muted-foreground">
+            <div className="h-px flex-1 bg-border" />
+            <span>or with email</span>
+            <div className="h-px flex-1 bg-border" />
           </div>
 
           <form onSubmit={(e) => void handleEmailSubmit(e)} className="space-y-2.5">
@@ -173,15 +164,15 @@ export function OnboardingView({
             <button
               type="submit"
               disabled={busy}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-xs font-bold text-primary-foreground shadow-sm transition hover:opacity-95 disabled:opacity-50"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50"
             >
               <Mail className="h-3.5 w-3.5" />
-              <span>{authMode === "signin" ? "Sign In with Email" : "Create Cloud Account"}</span>
+              <span>{authMode === "signin" ? "Sign in with email" : "Create account"}</span>
             </button>
             <button
               type="button"
               onClick={() => setAuthMode((m) => (m === "signin" ? "signup" : "signin"))}
-              className="w-full text-center text-[11px] font-semibold text-primary underline"
+              className="w-full py-1 text-center text-xs font-medium text-primary hover:underline"
             >
               {authMode === "signin"
                 ? "New here? Create an account"
@@ -189,14 +180,14 @@ export function OnboardingView({
             </button>
           </form>
 
-          <div className="border-t border-dashed border-border pt-2.5">
+          <div className="border-t border-border pt-2.5">
             <button
               type="button"
               onClick={onContinueGuest}
-              className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-surface-muted py-2.5 text-xs font-bold text-primary transition hover:opacity-90"
+              className="flex w-full items-center justify-center gap-1 rounded-xl bg-surface-muted py-2.5 text-xs font-semibold text-foreground transition hover:bg-secondary"
             >
-              <span>Skip &amp; Try Instant Offline Preview / በፍጥነት ይሞክሩ</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span>Continue without an account / ያለ መለያ ቀጥል</span>
+              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
             </button>
           </div>
         </div>
@@ -209,16 +200,14 @@ export function OnboardingView({
     <div className="space-y-3.5 py-2">
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-[10px] font-bold tracking-wider text-primary uppercase">
-            Step 2 of 2 • የምርጫ ዝግጅት
-          </span>
-          <h2 className="text-base font-extrabold">Personalize Study Setup</h2>
+          <h2 className="text-base font-bold">Study Preferences / የጥናት ምርጫ</h2>
+          <p className="text-xs text-muted-foreground">You can change these anytime in Profile.</p>
         </div>
         {!isSignedIn && (
           <button
             type="button"
             onClick={() => onSetStep(1)}
-            className="text-xs font-semibold text-muted-foreground underline"
+            className="text-xs font-medium text-muted-foreground hover:underline"
           >
             Back
           </button>
@@ -323,30 +312,24 @@ export function OnboardingView({
 
       <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5">
         <div>
-          <div className="text-xs font-bold">4. Section Quiz Gate (&gt;70% to Advance)</div>
-          <div className="text-[11px] text-muted-foreground">
-            4-question unit quiz after reading each section
+          <div className="text-xs font-bold">4. Unit Check (&gt;70% to unlock next)</div>
+          <div className="text-xs text-muted-foreground">
+            Pass a 4-question check before moving to the next unit
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => onUpdatePrefs({ quizGateEnabled: !prefs.quizGateEnabled })}
-          className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
-            prefs.quizGateEnabled
-              ? "bg-success text-success-foreground"
-              : "bg-surface-muted text-muted-foreground"
-          }`}
-        >
-          {prefs.quizGateEnabled ? "ENABLED" : "DISABLED"}
-        </button>
+        <Switch
+          aria-label="Enable unit quiz check"
+          checked={prefs.quizGateEnabled}
+          onCheckedChange={(checked) => onUpdatePrefs({ quizGateEnabled: checked })}
+        />
       </div>
 
       <button
         type="button"
         onClick={onFinish}
-        className="hero-gradient w-full rounded-2xl py-3.5 text-sm font-extrabold shadow-lg transition hover:opacity-95"
+        className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-95"
       >
-        Start Studying / ጥናት ጀምር →
+        Start studying / ጥናት ጀምር
       </button>
     </div>
   );

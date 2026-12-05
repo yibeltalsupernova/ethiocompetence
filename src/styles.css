@@ -30,8 +30,8 @@
  */
 
 @theme inline {
-  --font-sans: "Outfit", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
-  --font-google: "Google Sans", "Outfit", system-ui, sans-serif;
+  --font-sans: "Source Sans 3", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
+  --font-google: "Google Sans", "Source Sans 3", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -175,7 +175,7 @@
   --google-bg: oklch(1 0 0);
   --google-border: oklch(0.56 0.004 160);
   --google-text: oklch(0.24 0 0);
-  --backdrop-desktop: radial-gradient(circle at top, oklch(0.30 0.075 162) 0%, oklch(0.20 0.05 162) 55%, oklch(0.14 0.032 162) 100%);
+  --backdrop-desktop: oklch(0.935 0.008 155);
 }
 
 .theme-sepia {
@@ -263,7 +263,7 @@
 }
 
 .hero-gradient {
-  background: linear-gradient(135deg, var(--brand-hero-start), var(--brand-hero-mid) 58%, var(--brand-hero-end));
+  background-color: var(--brand-hero-start);
   color: var(--brand-hero-foreground);
 }
 

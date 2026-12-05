@@ -41,17 +41,17 @@ export function MiniQuizView({ unitId, language, onPass, onExit }: MiniQuizViewP
     const selected = answers[currentIdx];
 
     return (
-      <div className="space-y-3.5 rounded-3xl border border-border bg-card p-4 shadow-sm">
+      <div className="space-y-3.5 rounded-2xl border border-border bg-card p-4">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-extrabold text-primary">
-            UNIT QUIZ • Q{currentIdx + 1}/{questions.length}
+          <span className="text-xs font-semibold text-primary">
+            Unit check · {currentIdx + 1} of {questions.length}
           </span>
           <button
             type="button"
             onClick={onExit}
-            className="text-xs font-bold text-danger-text"
+            className="text-xs font-medium text-muted-foreground hover:text-foreground"
           >
-            Exit
+            Close
           </button>
         </div>
         <div className="text-xs font-bold text-muted-foreground">{unit?.titleEn}</div>
@@ -103,9 +103,9 @@ export function MiniQuizView({ unitId, language, onPass, onExit }: MiniQuizViewP
             <button
               type="button"
               onClick={handleSubmit}
-              className="rounded-xl bg-gold px-4 py-2 text-xs font-extrabold text-gold-foreground"
+              className="rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground"
             >
-              Submit Quiz ✓
+              Submit answers
             </button>
           )}
         </div>
@@ -116,7 +116,7 @@ export function MiniQuizView({ unitId, language, onPass, onExit }: MiniQuizViewP
   const result = evaluateMiniQuiz(questions, answers, language);
 
   return (
-    <div className="space-y-3 rounded-3xl border border-border bg-card p-4 shadow-sm">
+    <div className="space-y-3 rounded-2xl border border-border bg-card p-4">
       <div
         className={`rounded-2xl border p-4 text-center ${
           result.passed
@@ -127,13 +127,13 @@ export function MiniQuizView({ unitId, language, onPass, onExit }: MiniQuizViewP
         <div className="mb-1 flex justify-center">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <div className="text-xl font-extrabold text-foreground">
+        <div className="text-xl font-bold text-foreground">
           {result.pct}% ({result.correctCount}/{result.total})
         </div>
-        <div className="mt-1 text-xs font-bold">
+        <div className="mt-1 text-xs font-semibold">
           {result.passed
-            ? "PASSED (>70%) — Next Unit Unlocked!"
-            : "BELOW 70% — Review & Retake to Unlock Next Unit"}
+            ? "Passed — next unit is unlocked"
+            : "Score above 70% (3/4) to unlock the next unit"}
         </div>
       </div>
 

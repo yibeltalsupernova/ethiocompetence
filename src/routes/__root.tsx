@@ -88,13 +88,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Bilingual Amharic & English Android-ready study reader, >70% gated unit quizzes, and mock exams for the FDRE Civil Service Behavioral Competency Framework.",
+          "Amharic & English study guide, unit checks, and practice exams for the Ethiopian Civil Service Behavioral Competency Framework.",
       },
       { property: "og:title", content: "EthioCivil Prep / የሲቪል ሰርቪስ ብቃት" },
       {
         property: "og:description",
         content:
-          "Bilingual Amharic & English study reader, unit quizzes, and tier-selectable mock exams for the FDRE Civil Service Behavioral Competency Framework.",
+          "Amharic & English study guide, unit checks, and practice exams for the Ethiopian Civil Service Behavioral Competency Framework.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -104,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/manifest.webmanifest" },

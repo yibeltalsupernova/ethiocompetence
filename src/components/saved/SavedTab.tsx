@@ -27,7 +27,7 @@ export function SavedTab({
   return (
     <div className="space-y-3">
       <div className="rounded-2xl border border-border bg-card p-3">
-        <h2 className="mb-2 text-sm font-extrabold">Saved Study Items / የተቀመጡ ማስታወሻዎች</h2>
+        <h2 className="mb-2 text-sm font-bold">Saved Items / የተቀመጡ</h2>
         <div className="grid grid-cols-3 gap-1.5">
           <button
             type="button"

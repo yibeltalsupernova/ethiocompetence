@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Download, LogIn, LogOut, Mail, ShieldCheck, Star } from "lucide-react";
+import { Download, LogIn, LogOut, Mail } from "lucide-react";
 import { toast } from "sonner";
 import type { LanguagePref, ReaderTheme } from "@/data/framework";
 import type { StudyPrefsState, UserProfileState } from "@/hooks/use-ethiocivil-store";
@@ -8,6 +8,7 @@ import {
   profileEditSchema,
   supportMessageSchema,
 } from "@/lib/ethiocivil-engine";
+import { Switch } from "@/components/ui/switch";
 import { PaymentModal } from "@/components/exam/PaymentModal";
 
 interface ProfileTabProps {
@@ -87,53 +88,44 @@ export function ProfileTab({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-4">
+      <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-lg font-extrabold text-primary-foreground">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">
             {(user.name.charAt(0) || "C").toUpperCase()}
           </div>
           <div className="min-w-0">
-            <div className="truncate text-sm font-extrabold">{user.name}</div>
-            <div className="truncate text-[11px] text-muted-foreground">{user.nameAm}</div>
-            <div className="mt-0.5 flex items-center gap-1 text-[10px] font-bold text-primary">
-              <ShieldCheck className="h-3 w-3 shrink-0" />
-              <span className="truncate">
-                {isSignedIn ? `Cloud Sync (${userEmail ?? user.authMethod})` : "Offline Guest"} •{" "}
-                {user.isPremium ? "Premium Active" : "Standard Access"}
-              </span>
+            <div className="truncate text-sm font-bold">{user.name}</div>
+            <div className="truncate text-xs text-muted-foreground">{user.nameAm}</div>
+            <div className="mt-0.5 truncate text-[11px] font-medium text-primary">
+              {isSignedIn ? (userEmail ?? "Signed in") : "Stored on this device"} ·{" "}
+              {user.isPremium ? "Full Access" : "Free Plan"}
             </div>
           </div>
         </div>
         <button
           type="button"
           onClick={openEditModal}
-          className="shrink-0 rounded-xl border border-border bg-surface-muted px-3 py-1.5 text-xs font-bold"
+          className="shrink-0 rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-xs font-semibold"
         >
           Edit
         </button>
       </div>
 
       <div className="space-y-3 rounded-2xl border border-border bg-card p-3.5">
-        <div className="text-xs font-extrabold">App &amp; Reader Settings / ቅንብሮች</div>
+        <div className="text-xs font-bold">Reading &amp; App Settings / ቅንብሮች</div>
 
         <div className="flex items-center justify-between text-xs">
           <div>
-            <div className="font-bold">Section Quiz Gate (&gt;70%)</div>
-            <div className="text-[11px] text-muted-foreground">
-              Require 4-Q quiz pass between units
+            <div className="font-semibold">Unit check (&gt;70%)</div>
+            <div className="text-xs text-muted-foreground">
+              Require 4-question pass to unlock next unit
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => onUpdatePrefs({ quizGateEnabled: !prefs.quizGateEnabled })}
-            className={`rounded-xl px-3 py-1.5 font-extrabold transition ${
-              prefs.quizGateEnabled
-                ? "bg-success text-success-foreground"
-                : "bg-surface-muted text-muted-foreground"
-            }`}
-          >
-            {prefs.quizGateEnabled ? "ON" : "OFF"}
-          </button>
+          <Switch
+            aria-label="Toggle unit quiz check"
+            checked={prefs.quizGateEnabled}
+            onCheckedChange={(checked) => onUpdatePrefs({ quizGateEnabled: checked })}
+          />
         </div>
 
         <div className="flex items-center justify-between text-xs">
@@ -196,9 +188,9 @@ export function ProfileTab({
           <button
             type="button"
             onClick={() => setPaymentOpen(true)}
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gold py-2.5 text-xs font-extrabold text-gold-foreground"
+            className="flex w-full items-center justify-center rounded-xl bg-gold py-2.5 text-xs font-bold text-gold-foreground"
           >
-            <Star className="h-3.5 w-3.5" /> Upgrade via Chapa / Telebirr ({PREMIUM_PRICE_ETB} ETB)
+            Unlock full exam bank ({PREMIUM_PRICE_ETB} ETB)
           </button>
         )}
 
@@ -206,34 +198,33 @@ export function ProfileTab({
           <button
             type="button"
             onClick={onInstallPwa}
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-primary/40 bg-success-soft py-2.5 text-xs font-extrabold text-success-text"
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-surface-muted py-2.5 text-xs font-semibold text-foreground"
           >
-            <Download className="h-3.5 w-3.5" /> Install App on Android Home Screen
+            <Download className="h-3.5 w-3.5" /> Add to home screen
           </button>
         )}
       </div>
 
       <div className="space-y-2 rounded-2xl border border-border bg-card p-3.5 text-xs">
-        <div className="font-extrabold">About &amp; Support / ስለ መተግበሪያው እና ድጋፍ</div>
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
-          Prepared for civil service exam readiness aligned with the FDRE Civil Service Behavioral
-          Competency Framework (Meskerem 2017). Independent study aid; not an official government
-          portal.
+        <div className="font-bold">About &amp; Support / ስለ መተግበሪያው</div>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Independent exam prep guide built around the FDRE Civil Service Behavioral Competency
+          Framework (Meskerem 2017). Not affiliated with the Ethiopian Civil Service Commission.
         </p>
         <div className="flex gap-2 pt-1">
           <button
             type="button"
             onClick={() => setContactOpen(true)}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary py-2 font-bold text-primary-foreground"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary py-2 font-semibold text-primary-foreground"
           >
-            <Mail className="h-3.5 w-3.5" /> Contact Us / ያግኙን
+            <Mail className="h-3.5 w-3.5" /> Contact us / ያግኙን
           </button>
           <button
             type="button"
             onClick={() => onOpenWizard(2)}
-            className="flex-1 rounded-xl border border-border bg-surface-muted py-2 font-bold"
+            className="flex-1 rounded-xl border border-border bg-surface-muted py-2 font-semibold"
           >
-            Re-run Wizard
+            Study setup
           </button>
         </div>
         <div className="pt-1">
@@ -241,17 +232,17 @@ export function ProfileTab({
             <button
               type="button"
               onClick={() => void onSignOut()}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-destructive/30 bg-danger-soft py-2 font-bold text-danger-text"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-destructive/30 bg-danger-soft py-2 font-semibold text-danger-text"
             >
-              <LogOut className="h-3.5 w-3.5" /> Sign Out
+              <LogOut className="h-3.5 w-3.5" /> Sign out
             </button>
           ) : (
             <button
               type="button"
               onClick={() => onOpenWizard(1)}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-surface-muted py-2 font-bold text-primary"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-surface-muted py-2 font-semibold text-primary"
             >
-              <LogIn className="h-3.5 w-3.5" /> Sign In for Cloud Sync
+              <LogIn className="h-3.5 w-3.5" /> Sign in to sync progress
             </button>
           )}
         </div>

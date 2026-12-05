@@ -101,7 +101,7 @@ export function StudyTab({
 
   function handleSelectUnit(unitId: string, realIdx: number) {
     if (!isUnitUnlocked(realIdx, completedUnits, prefs.quizGateEnabled)) {
-      toast.error("Complete the previous unit quiz (>70%) or disable Quiz Gate.");
+      toast.error("Pass the previous unit check (>70%) or turn off unit checks in Profile.");
       return;
     }
     onSelectUnit(unitId);
@@ -111,7 +111,7 @@ export function StudyTab({
     const next = FRAMEWORK_UNITS[currentIdx + 1];
     if (!next) return;
     if (!isUnitUnlocked(currentIdx + 1, completedUnits, prefs.quizGateEnabled)) {
-      toast.error("Score >70% on this unit quiz to unlock the next unit!");
+      toast.error("Pass this unit's 4-question check (>70%) to unlock the next unit.");
       return;
     }
     onSelectUnit(next.id);
@@ -139,25 +139,25 @@ export function StudyTab({
 
   return (
     <div className="space-y-3">
-      <div className="hero-gradient rounded-2xl p-3.5 shadow">
+      <div className="hero-gradient rounded-2xl border-t-2 border-gold p-3.5">
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-bold">Framework Mastery • የማዕቀፍ ጥናት</span>
-          <span className="font-extrabold text-gold">
+          <span className="font-semibold">Your Progress · የጥናት ሂደት</span>
+          <span className="font-bold text-gold">
             {completedUnits.length}/{FRAMEWORK_UNITS.length} ({progressPct}%)
           </span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-brand-hero-foreground/20">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-brand-hero-foreground/20">
           <div
             className="h-full rounded-full bg-gold transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
-        <div className="mt-1.5 flex items-center justify-between text-[10px] text-brand-hero-muted">
+        <div className="mt-2 flex items-center justify-between text-[11px] text-brand-hero-muted">
           <span className="inline-flex items-center gap-1">
-            Goal: {prefs.dailyGoalMin}m/day • <Flame className="h-3 w-3 text-gold" /> {streakDays}d
+            {prefs.dailyGoalMin}m daily goal · <Flame className="h-3 w-3 text-gold" /> {streakDays}d
             streak
           </span>
-          <span>Quiz Gate: {prefs.quizGateEnabled ? "ON (>70%)" : "OFF"}</span>
+          <span>Unit check: {prefs.quizGateEnabled ? "On" : "Off"}</span>
         </div>
       </div>
 
@@ -219,20 +219,20 @@ export function StudyTab({
       </div>
 
       <article
-        className="space-y-3 rounded-3xl border border-border bg-card p-4 shadow-sm"
+        className="space-y-3 rounded-2xl border border-border bg-card p-4"
         style={{ fontSize: `${prefs.fontSize}px` }}
       >
         <div className="flex items-start justify-between gap-2">
           <div>
-            <span className="mb-1 inline-block rounded-full bg-gold-soft px-2 py-0.5 text-[10px] font-extrabold text-gold-text uppercase">
+            <div className="mb-1 text-[11px] font-semibold text-gold-text">
               <BilingualText
                 en={currentUnit.partEn}
                 am={currentUnit.partAm}
                 lang={prefs.language}
                 inline
               />
-            </span>
-            <h2 className="text-base leading-snug font-extrabold">
+            </div>
+            <h2 className="text-base leading-snug font-bold">
               <BilingualText en={currentUnit.titleEn} am={currentUnit.titleAm} lang={prefs.language} />
             </h2>
           </div>
@@ -252,20 +252,20 @@ export function StudyTab({
 
         {!unlocked ? (
           <div className="space-y-2 rounded-2xl border border-gold/40 bg-gold-soft p-4 text-xs">
-            <div className="flex items-center gap-1.5 font-extrabold text-gold-text">
-              <Lock className="h-3.5 w-3.5" /> Unit Locked by Quiz Gate (&gt;70% Required)
+            <div className="flex items-center gap-1.5 font-bold text-gold-text">
+              <Lock className="h-3.5 w-3.5" /> Complete previous unit first
             </div>
             <p className="text-muted-foreground">
-              Complete the previous unit&apos;s 4-question mini-quiz with at least 75% (3/4) to
-              unlock this section, or disable Quiz Gate in Setup/Profile.
+              Score at least 3/4 (75%) on the previous unit check to unlock this unit, or turn off
+              unit checks in Profile.
             </p>
             {FRAMEWORK_UNITS[currentIdx - 1] && (
               <button
                 type="button"
                 onClick={() => setMiniQuizUnitId(FRAMEWORK_UNITS[currentIdx - 1]!.id)}
-                className="rounded-xl bg-primary px-3.5 py-2 font-bold text-primary-foreground"
+                className="rounded-xl bg-primary px-3.5 py-2 font-semibold text-primary-foreground"
               >
-                Take Previous Unit Quiz
+                Take previous unit check
               </button>
             )}
           </div>
@@ -349,17 +349,17 @@ export function StudyTab({
                 <button
                   type="button"
                   onClick={() => setMiniQuizUnitId(currentUnit.id)}
-                  className="flex-1 rounded-xl bg-primary px-3 py-2.5 text-xs font-extrabold text-primary-foreground shadow transition hover:opacity-95"
+                  className="flex-1 rounded-xl bg-primary px-3 py-2.5 text-xs font-semibold text-primary-foreground transition hover:opacity-95"
                 >
-                  {isCompleted ? "Retake Unit Quiz (4 Qs)" : "Complete & Take 4-Q Quiz"}
+                  {isCompleted ? "Retake unit check (4 Qs)" : "Take 4-question check"}
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={handleCompleteDirect}
-                  className="flex-1 rounded-xl bg-primary px-3 py-2.5 text-xs font-extrabold text-primary-foreground shadow transition hover:opacity-95"
+                  className="flex-1 rounded-xl bg-primary px-3 py-2.5 text-xs font-semibold text-primary-foreground transition hover:opacity-95"
                 >
-                  {isCompleted ? "Completed (Next →)" : "Mark Section Complete →"}
+                  {isCompleted ? "Next unit" : "Mark complete"}
                 </button>
               )}
 

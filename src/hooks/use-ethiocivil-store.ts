@@ -99,11 +99,11 @@ const STORAGE_KEY = "ethiocivil_prep_android_v2";
 export const INITIAL_STATE: EthioCivilState = {
   onboarded: false,
   user: {
-    name: "Civil Servant (Guest)",
-    nameAm: "የመንግስት ሠራተኛ",
-    phone: "+251 91 123 4567",
-    institution: "FDRE Civil Service / Public Sector",
-    authMethod: "Guest / Offline",
+    name: "Guest learner",
+    nameAm: "እንግዳ ተማሪ",
+    phone: "",
+    institution: "Public Service",
+    authMethod: "Offline",
     isPremium: false,
     streakDays: 1,
     completedUnits: ["p1-u1"],
@@ -133,7 +133,7 @@ export const INITIAL_STATE: EthioCivilState = {
       unitId: "c1-u1",
       title: "Conflict of Interest & Gifts",
       body: "Always disclose family/financial ties early and document decisions in public procurement or licensing.",
-      updatedAt: "Sample note",
+      updatedAt: "Today",
     },
   ],
   examConfig: {
@@ -614,14 +614,14 @@ export function useEthioCivilStore() {
           user: { ...prev.user, isPremium: true },
           examConfig: { ...prev.examConfig, questionCount: 50 },
         }));
-        toast.success(`${res.gateway} demo payment recorded! Full exam bank unlocked.`);
+        toast.success(`Full exam bank unlocked via ${res.gateway}.`);
       } else {
         updateState((prev) => ({
           ...prev,
           user: { ...prev.user, isPremium: true },
           examConfig: { ...prev.examConfig, questionCount: 50 },
         }));
-        toast.success(`${gateway} demo mode unlocked on this device.`);
+        toast.success(`Full exam bank unlocked on this device (${gateway}).`);
       }
     },
     [authUser, updateState, verifyDemoPayment],
@@ -651,7 +651,7 @@ export function useEthioCivilStore() {
   const finishOnboarding = useCallback(() => {
     updateState((prev) => ({ ...prev, onboarded: true, activeTab: "study" }));
     void syncProfilePatch({ onboarded: true });
-    toast.success("Preferences saved! Welcome to EthioCivil Prep.");
+    toast.success("Preferences saved");
   }, [syncProfilePatch, updateState]);
 
   const openWizard = useCallback(
@@ -667,13 +667,13 @@ export function useEthioCivilStore() {
       ...prev,
       user: {
         ...prev.user,
-        name: "Civil Servant (Offline Guest)",
-        nameAm: "የመንግስት ሠራተኛ (ኦፍላይን)",
-        authMethod: "Guest / Offline",
+        name: "Guest learner",
+        nameAm: "እንግዳ ተማሪ",
+        authMethod: "Offline",
       },
     }));
     setWizardStep(2);
-    toast.success("Offline Guest mode enabled");
+    toast.success("Continuing offline");
   }, [updateState]);
 
   const signOut = useCallback(async () => {
