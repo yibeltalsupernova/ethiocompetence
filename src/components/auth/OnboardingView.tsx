@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { ChevronRight, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -190,6 +191,15 @@ export function OnboardingView({
               <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
             </button>
           </div>
+        </div>
+
+        <div className="flex items-center justify-center gap-5 text-xs font-medium text-muted-foreground">
+          <Link to="/contact" className="hover:text-primary hover:underline">
+            Contact us
+          </Link>
+          <Link to="/privacy" className="hover:text-primary hover:underline">
+            Privacy policy
+          </Link>
         </div>
       </div>
     );

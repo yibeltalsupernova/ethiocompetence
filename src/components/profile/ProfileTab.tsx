@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { Download, LogIn, LogOut, Mail } from "lucide-react";
 import { toast } from "sonner";
 import type { LanguagePref, ReaderTheme } from "@/data/framework";
@@ -212,13 +213,12 @@ export function ProfileTab({
           Framework (Meskerem 2017). Not affiliated with the Ethiopian Civil Service Commission.
         </p>
         <div className="flex gap-2 pt-1">
-          <button
-            type="button"
-            onClick={() => setContactOpen(true)}
+          <Link
+            to="/contact"
             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-primary py-2 font-semibold text-primary-foreground"
           >
             <Mail className="h-3.5 w-3.5" /> Contact us / ያግኙን
-          </button>
+          </Link>
           <button
             type="button"
             onClick={() => onOpenWizard(2)}
@@ -226,6 +226,18 @@ export function ProfileTab({
           >
             Study setup
           </button>
+        </div>
+        <div className="flex items-center justify-between pt-1 text-[11px] font-medium">
+          <button
+            type="button"
+            onClick={() => setContactOpen(true)}
+            className="text-primary hover:underline"
+          >
+            Send feedback
+          </button>
+          <Link to="/privacy" className="text-muted-foreground hover:text-primary hover:underline">
+            Privacy policy
+          </Link>
         </div>
         <div className="pt-1">
           {isSignedIn ? (
