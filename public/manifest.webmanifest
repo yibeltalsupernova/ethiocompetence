@@ -1,0 +1,21 @@
+{
+  "name": "EthioCivil Prep / የሲቪል ሰርቪስ ብቃት",
+  "short_name": "EthioCivil",
+  "description": "FDRE Civil Service Behavioral Competency Framework study reader, gated unit quizzes, and mock exam simulator.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#065f46",
+  "background_color": "#f5f8f6",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

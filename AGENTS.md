@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture Decisions
+
+- **Android-first PWA shell with Cloud + Offline Guest state (`src/hooks/use-ethiocivil-store.ts`)**: Signed-in users sync study progress, highlights, bookmarks, notes, exam history, and support messages to Lovable Cloud with per-user RLS; guest visitors use offline localStorage without blocking preview access.
+- **Server-side premium guard (`src/lib/ethiocivil-server.ts` + DB trigger)**: Client updates to `profiles.is_premium` are rejected by a Postgres trigger; demo payment upgrades run through an authenticated `createServerFn` that logs a receipt before updating premium status.
+- **Pure quiz & exam domain engine (`src/lib/ethiocivil-engine.ts`)**: Keep quiz-gate evaluation, exam generation, timing, scoring, and Zod input validation in pure functions so rules stay directly unit-testable.

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796474022292,
+      "tag": "0000_create_ethiocivil_schema",
+      "breakpoints": true
+    }
+  ]
+}
