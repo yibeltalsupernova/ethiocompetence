@@ -31,14 +31,14 @@ export interface FrameworkUnit {
 export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   {
     id: "p1-u1",
-    part: "Part 1 • ክፍል ፩",
+    part: "Part 1 • ክፍል 1",
     partEn: "Introduction & Civil Service Reform Context",
     partAm: "መግቢያ እና የሲቪል ሰርቪስ ማሻሻያ አውድ",
     cluster: "Foundations",
     clusterAm: "መሠረታዊ አውድ",
     order: 1,
     titleEn: "1. Purpose & Legal Mandate of Behavioral Competency",
-    titleAm: "፩. የባህርያዊ ብቃት ማዕቀፍ ዓላማ እና የሕግ መሠረት",
+    titleAm: "1. የባህርያዊ ብቃት ማዕቀፍ ዓላማ እና የሕግ መሠረት",
     summaryEn:
       "Aligning civil servant behaviors with public service delivery standards, meritocracy, and citizen-centered governance.",
     summaryAm:
@@ -63,14 +63,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c1-u1",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster I: Work (ሥራ) — Execution & Standards",
-    partAm: "ጥቅል ምድብ ፩፦ ሥራ (Work) — አፈጻጸም እና ጥራት",
+    partAm: "ጥቅል ምድብ 1፦ ሥራ (Work) — አፈጻጸም እና ጥራት",
     cluster: "Work (ሥራ)",
     clusterAm: "ሥራ (Work)",
     order: 2,
     titleEn: "2. Integrity & Public Ethics (ታማኝነት እና የሥራ ሥነ-ምግባር)",
-    titleAm: "፪. ታማኝነት እና የመንግስት ሠራተኛ ሥነ-ምግባር",
+    titleAm: "2. ታማኝነት እና የመንግስት ሠራተኛ ሥነ-ምግባር",
     summaryEn:
       "Upholding honesty, impartiality, confidentiality, and conflict-of-interest rules even when unsupervised.",
     summaryAm:
@@ -90,14 +90,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c1-u2",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster I: Work (ሥራ)",
-    partAm: "ጥቅል ምድብ ፩፦ ሥራ (Work)",
+    partAm: "ጥቅል ምድብ 1፦ ሥራ (Work)",
     cluster: "Work (ሥራ)",
     clusterAm: "ሥራ (Work)",
     order: 3,
     titleEn: "3. Quality & Attention to Detail (ጥራት እና ለዝርዝር ትኩረት መስጠት)",
-    titleAm: "፫. የሥራ ጥራት እና ለዝርዝር ጉዳዮች ትኩረት መስጠት",
+    titleAm: "3. የሥራ ጥራት እና ለዝርዝር ጉዳዮች ትኩረት መስጠት",
     summaryEn:
       "Delivering accurate, error-free, and complete outputs aligned with institutional standards and timelines.",
     summaryAm:
@@ -117,14 +117,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c1-u3",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster I: Work (ሥራ)",
-    partAm: "ጥቅል ምድብ ፩፦ ሥራ (Work)",
+    partAm: "ጥቅል ምድብ 1፦ ሥራ (Work)",
     cluster: "Work (ሥራ)",
     clusterAm: "ሥራ (Work)",
     order: 4,
     titleEn: "4. Planning & Time Management (ዕቅድ እና የጊዜ አጠቃቀም)",
-    titleAm: "፬. ዕቅድ ዝግጅት እና ውጤታማ የጊዜ አጠቃቀም",
+    titleAm: "4. ዕቅድ ዝግጅት እና ውጤታማ የጊዜ አጠቃቀም",
     summaryEn:
       "Prioritizing tasks realistically, meeting deadlines, and adjusting plans proactively when bottlenecks arise.",
     summaryAm:
@@ -144,14 +144,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c1-u4",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster I: Work (ሥራ)",
-    partAm: "ጥቅል ምድብ ፩፦ ሥራ (Work)",
+    partAm: "ጥቅል ምድብ 1፦ ሥራ (Work)",
     cluster: "Work (ሥራ)",
     clusterAm: "ሥራ (Work)",
     order: 5,
     titleEn: "5. Analytical & Problem-Solving Skills (ትንተና እና ችግር ፈቺነት)",
-    titleAm: "፭. የመረጃ ትንተና እና ችግር የመፍታት ብቃት",
+    titleAm: "5. የመረጃ ትንተና እና ችግር የመፍታት ብቃት",
     summaryEn:
       "Diagnosing root causes using evidence rather than assumptions and proposing practical, sustainable solutions.",
     summaryAm:
@@ -171,14 +171,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c1-u5",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster I: Work (ሥራ)",
-    partAm: "ጥቅል ምድብ ፩፦ ሥራ (Work)",
+    partAm: "ጥቅል ምድብ 1፦ ሥራ (Work)",
     cluster: "Work (ሥራ)",
     clusterAm: "ሥራ (Work)",
     order: 6,
     titleEn: "6. Adaptability & Continuous Improvement / Kaizen (ተለዋዋጭነት እና ቀጣይ መሻሻል / ካይዘን)",
-    titleAm: "፮. ከለውጥ ጋር መላመድ እና ቀጣይ የአሠራር መሻሻል (ካይዘን)",
+    titleAm: "6. ከለውጥ ጋር መላመድ እና ቀጣይ የአሠራር መሻሻል (ካይዘን)",
     summaryEn:
       "Embracing digital/policy reforms, eliminating waste (Muda), and continuously refining work methods.",
     summaryAm:
@@ -198,14 +198,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c2-u1",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster II: People (ሰው) — Service & Collaboration",
-    partAm: "ጥቅል ምድብ ፪፦ ሰው (People) — አገልግሎት እና ትብብር",
+    partAm: "ጥቅል ምድብ 2፦ ሰው (People) — አገልግሎት እና ትብብር",
     cluster: "People (ሰው)",
     clusterAm: "ሰው (People)",
     order: 7,
     titleEn: "7. Citizen & Client Service Orientation (ዜጋ እና ተገልጋይ ተኮር አገልግሎት)",
-    titleAm: "፯. ለዜጎች እና ለተገልጋዮች ትኩረት የመስጠት ብቃት",
+    titleAm: "7. ለዜጎች እና ለተገልጋዮች ትኩረት የመስጠት ብቃት",
     summaryEn:
       "Serving citizens respectfully, empathetically, and equitably with clear guidance and timely resolution.",
     summaryAm:
@@ -225,14 +225,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c2-u2",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster II: People (ሰው)",
-    partAm: "ጥቅል ምድብ ፪፦ ሰው (People)",
+    partAm: "ጥቅል ምድብ 2፦ ሰው (People)",
     cluster: "People (ሰው)",
     clusterAm: "ሰው (People)",
     order: 8,
     titleEn: "8. Effective Communication (ውጤታማ ግንኙነት)",
-    titleAm: "፰. ውጤታማ የጽሁፍ እና የቃል ግንኙነት",
+    titleAm: "8. ውጤታማ የጽሁፍ እና የቃል ግንኙነት",
     summaryEn:
       "Communicating clearly in Amharic, English, or local working languages, listening actively, and tailoring messages.",
     summaryAm:
@@ -252,14 +252,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c2-u3",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster II: People (ሰው)",
-    partAm: "ጥቅል ምድብ ፪፦ ሰው (People)",
+    partAm: "ጥቅል ምድብ 2፦ ሰው (People)",
     cluster: "People (ሰው)",
     clusterAm: "ሰው (People)",
     order: 9,
     titleEn: "9. Teamwork & Collaboration (የቡድን ሥራ እና ትብብር)",
-    titleAm: "፱. የቡድን ሥራ እና የተቋማዊ ትብብር",
+    titleAm: "9. የቡድን ሥራ እና የተቋማዊ ትብብር",
     summaryEn:
       "Sharing knowledge generously, supporting colleagues, and working across units toward shared public goals.",
     summaryAm:
@@ -279,14 +279,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c2-u4",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster II: People (ሰው)",
-    partAm: "ጥቅል ምድብ ፪፦ ሰው (People)",
+    partAm: "ጥቅል ምድብ 2፦ ሰው (People)",
     cluster: "People (ሰው)",
     clusterAm: "ሰው (People)",
     order: 10,
     titleEn: "10. Inclusiveness, Diversity & Equity (አካታችነት፣ ብዝሃነት እና ፍትሃዊነት)",
-    titleAm: "፲. አካታችነት፣ ብዝሃነት እና ፍትሃዊ ተሳትፎ",
+    titleAm: "10. አካታችነት፣ ብዝሃነት እና ፍትሃዊ ተሳትፎ",
     summaryEn:
       "Promoting gender equality, disability inclusion, linguistic respect, and fair opportunity across the workforce.",
     summaryAm:
@@ -306,14 +306,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c2-u5",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster II: People (ሰው)",
-    partAm: "ጥቅል ምድብ ፪፦ ሰው (People)",
+    partAm: "ጥቅል ምድብ 2፦ ሰው (People)",
     cluster: "People (ሰው)",
     clusterAm: "ሰው (People)",
     order: 11,
     titleEn: "11. Emotional Intelligence & Conflict Resolution (ስሜታዊ ብልህነት እና ግጭት አፈታት)",
-    titleAm: "፲፩. ስሜታዊ ብልህነት እና ግጭቶችን በሰላም መፍታት",
+    titleAm: "11. ስሜታዊ ብልህነት እና ግጭቶችን በሰላም መፍታት",
     summaryEn:
       "Regulating emotions under stress, reading interpersonal cues, and resolving workplace friction constructively.",
     summaryAm:
@@ -333,14 +333,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c3-u1",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster III: Results (ውጤት) — Impact & Delivery",
-    partAm: "ጥቅል ምድብ ፫፦ ውጤት (Results) — አፈጻጸም እና ተጽዕኖ",
+    partAm: "ጥቅል ምድብ 3፦ ውጤት (Results) — አፈጻጸም እና ተጽዕኖ",
     cluster: "Results (ውጤት)",
     clusterAm: "ውጤት (Results)",
     order: 12,
     titleEn: "12. Results & Achievement Orientation (ውጤት ተኮርነት እና የስኬት ቁርጠኝነት)",
-    titleAm: "፲፪. ውጤት ተኮርነት እና ለስኬት መትጋት",
+    titleAm: "12. ውጤት ተኮርነት እና ለስኬት መትጋት",
     summaryEn:
       "Focusing relentlessly on measurable outcomes, overcoming obstacles, and taking ownership of deliverables.",
     summaryAm:
@@ -360,14 +360,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c3-u2",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster III: Results (ውጤት)",
-    partAm: "ጥቅል ምድብ ፫፦ ውጤት (Results)",
+    partAm: "ጥቅል ምድብ 3፦ ውጤት (Results)",
     cluster: "Results (ውጤት)",
     clusterAm: "ውጤት (Results)",
     order: 13,
     titleEn: "13. Accountability & Stewardship (ተጠያቂነት እና የሕዝብ ሀብት አደራ)",
-    titleAm: "፲፫. ተጠያቂነት እና የሕዝብ ሀብትን በአደራ መምራት",
+    titleAm: "13. ተጠያቂነት እና የሕዝብ ሀብትን በአደራ መምራት",
     summaryEn:
       "Owning decisions and mistakes transparently, using public funds/resources prudently, and honoring commitments.",
     summaryAm:
@@ -387,14 +387,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c3-u3",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster III: Results (ውጤት)",
-    partAm: "ጥቅል ምድብ ፫፦ ውጤት (Results)",
+    partAm: "ጥቅል ምድብ 3፦ ውጤት (Results)",
     cluster: "Results (ውጤት)",
     clusterAm: "ውጤት (Results)",
     order: 14,
     titleEn: "14. Initiative & Proactiveness (ተነሳሽነት እና አስቀድሞ የመሥራት ብቃት)",
-    titleAm: "፲፬. ተነሳሽነት እና ችግር ሳይባባስ መሥራት",
+    titleAm: "14. ተነሳሽነት እና ችግር ሳይባባስ መሥራት",
     summaryEn:
       "Anticipating needs, acting before problems escalate, and volunteering constructive improvements.",
     summaryAm:
@@ -414,14 +414,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "c3-u4",
-    part: "Part 2 & 3 • ክፍል ፪ እና ፫",
+    part: "Part 2 & 3 • ክፍል 2 እና 3",
     partEn: "Cluster III: Results (ውጤት)",
-    partAm: "ጥቅል ምድብ ፫፦ ውጤት (Results)",
+    partAm: "ጥቅል ምድብ 3፦ ውጤት (Results)",
     cluster: "Results (ውጤት)",
     clusterAm: "ውጤት (Results)",
     order: 15,
     titleEn: "15. Strategic Vision & Leadership Impact (ስትራቴጂካዊ እይታ እና የአመራር ተጽዕኖ)",
-    titleAm: "፲፭. ስትራቴጂካዊ እይታ እና የአመራር ውጤታማነት",
+    titleAm: "15. ስትራቴጂካዊ እይታ እና የአመራር ውጤታማነት",
     summaryEn:
       "Connecting daily work to long-term institutional vision, mobilizing people, and delivering lasting public value.",
     summaryAm:
@@ -441,14 +441,14 @@ export const FRAMEWORK_UNITS: FrameworkUnit[] = [
   },
   {
     id: "p4-u1",
-    part: "Part 4 • ክፍል ፬",
+    part: "Part 4 • ክፍል 4",
     partEn: "8 Assessment Principles & Implementation",
-    partAm: "፰ቱ የምዘና መርሆዎች እና የአተገባበር ሥርዓት",
+    partAm: "8ቱ የምዘና መርሆዎች እና የአተገባበር ሥርዓት",
     cluster: "Assessment",
     clusterAm: "የምዘና መርሆዎች",
     order: 16,
     titleEn: "16. The 8 Behavioral Assessment Principles & STAR/BEI Method",
-    titleAm: "፲፮. ፰ቱ የባህሪ ምዘና መርሆዎች እና የአተገባበር ሥርዓት",
+    titleAm: "16. 8ቱ የባህሪ ምዘና መርሆዎች እና የአተገባበር ሥርዓት",
     summaryEn:
       "Objectivity, validity, reliability, fairness, transparency, confidentiality, tier appropriateness, and continuous calibration.",
     summaryAm:
