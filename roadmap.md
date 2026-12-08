@@ -9,4 +9,4 @@
 - [x] Replace Telebirr instant demo upgrades and verify the signed-in test flow.
 - [x] Assign approval access to the existing yibeltaltegene30@gmail.com account.
 
-- [ ] Remove payment options and review screens, allow all exam sizes, disable payment endpoints, and verify the payment-free experience.
+- [x] Remove payment options and review screens, allow all exam sizes, disable payment endpoints, and verify the payment-free experience.
