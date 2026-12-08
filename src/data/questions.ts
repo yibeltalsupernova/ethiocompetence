@@ -1,4 +1,5 @@
 import type { JobTier } from "./framework";
+import { UNIT_QUESTIONS } from "./unit-questions";
 
 export interface LocalizedQuestion {
   q: string;
@@ -91,7 +92,8 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "Ignore the field since other details are filled",
       ],
       answer: 1,
-      rationale: "Attention to detail prevents downstream errors while maintaining respectful service.",
+      rationale:
+        "Attention to detail prevents downstream errors while maintaining respectful service.",
     },
     am: {
       q: "የፈቃድ ማመልከቻዎችን ሲመዘግቡ በተጨናነቀ ጠዋት በአንድ ቅጽ ላይ ፊርማ መጉደሉን አስተዋሉ። ምን ማድረግ አለብዎት?",
@@ -102,8 +104,7 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "ሌላው ስለተሞላ ሳያስተውሉ ማለፍ",
       ],
       answer: 1,
-      rationale:
-        "ለዝርዝር ትኩረት መስጠት ቀጣይ ስህተቶችን ይከላከላል፤ በትህትና ማስተካከልም የአገልግሎት ጥራትን ይጠብቃል።",
+      rationale: "ለዝርዝር ትኩረት መስጠት ቀጣይ ስህተቶችን ይከላከላል፤ በትህትና ማስተካከልም የአገልግሎት ጥራትን ይጠብቃል።",
     },
   },
   {
@@ -132,8 +133,7 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "የክትትል ስብሰባዎችን ማቋረጥ",
       ],
       answer: 1,
-      rationale:
-        "ውጤታማ ዕቅድ እና አመራር መርሐ-ግብርን በማስተካከል፣ በግልጽ በማሳወቅ እና አማራጭ በመጠቀም የሥራ ቀጣይነትን ያረጋግጣል።",
+      rationale: "ውጤታማ ዕቅድ እና አመራር መርሐ-ግብርን በማስተካከል፣ በግልጽ በማሳወቅ እና አማራጭ በመጠቀም የሥራ ቀጣይነትን ያረጋግጣል።",
     },
   },
   {
@@ -221,8 +221,7 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "ያለ ማብራሪያ በሚቀጥለው ወር እንዲመጡ መንገር",
       ],
       answer: 1,
-      rationale:
-        "ዜጋ ተኮር አገልግሎት ግልጽነትን እና ርኅራኄን በማቀናጀት ዜጋው ግራ ሳይጋባ በቀላሉ እንዲጠናቀቅ ያግዛል።",
+      rationale: "ዜጋ ተኮር አገልግሎት ግልጽነትን እና ርኅራኄን በማቀናጀት ዜጋው ግራ ሳይጋባ በቀላሉ እንዲጠናቀቅ ያግዛል።",
     },
   },
   {
@@ -268,7 +267,8 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "Refuse to share templates or notes",
       ],
       answer: 1,
-      rationale: "Teamwork and collaboration prioritize shared institutional goals over individual comparison.",
+      rationale:
+        "Teamwork and collaboration prioritize shared institutional goals over individual comparison.",
     },
     am: {
       q: "አንድ የቡድን አባል ከሌላ ክፍል በመጣ አስቸኳይ ሥራ ምክንያት ወደኋላ ቀረ። ጠንካራ የቡድን ሥራ እንዴት ይገለጻል?",
@@ -296,7 +296,8 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "Treat accessibility as an optional afterthought",
       ],
       answer: 1,
-      rationale: "Inclusiveness and equity require proactive removal of physical and communication barriers.",
+      rationale:
+        "Inclusiveness and equity require proactive removal of physical and communication barriers.",
     },
     am: {
       q: "የሕዝብ ስልጠና ደረጃ ያለው እና ለአካል ጉዳተኞች ተደራሽ ያልሆነ ቦታ ተይዟል። አካታችነትን የሚያሳየው የቱ ነው?",
@@ -336,8 +337,7 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "በኋላ ለቀልድ እንዲሆን መቅረጽ",
       ],
       answer: 1,
-      rationale:
-        "ስሜታዊ ብልህነት እና ግጭት አፈታት ስሜትን በማረጋጋት ውይይቱን ወደ ተጨባጭ ሥራ እና መፍትሔ ይመልሳል።",
+      rationale: "ስሜታዊ ብልህነት እና ግጭት አፈታት ስሜትን በማረጋጋት ውይይቱን ወደ ተጨባጭ ሥራ እና መፍትሔ ይመልሳል።",
     },
   },
   {
@@ -354,7 +354,8 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "Lowering the target so it looks achieved",
       ],
       answer: 1,
-      rationale: "Results orientation values measurable outcomes and real impact over activity volume alone.",
+      rationale:
+        "Results orientation values measurable outcomes and real impact over activity volume alone.",
     },
     am: {
       q: "አንድ ፕሮጀክት አስር ስብሰባዎችን አካሂዷል፤ ነገር ግን የአገልግሎት ጊዜ አልተሻሻለም። ውጤት ተኮርነት ምን ያጎላል?",
@@ -382,7 +383,8 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "Waiting to be asked before correcting it",
       ],
       answer: 1,
-      rationale: "Accountability means owning mistakes promptly, correcting impact, and putting safeguards in place.",
+      rationale:
+        "Accountability means owning mistakes promptly, correcting impact, and putting safeguards in place.",
     },
     am: {
       q: "በስህተት ያረጀ ረቂቅ ሰርኩላር ወደ ንዑስ ጽሕፈት ቤት ላኩ። ተጠያቂነትን የሚያሳየው የቱ ነው?",
@@ -410,7 +412,8 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "Take only enough for one page",
       ],
       answer: 1,
-      rationale: "Initiative anticipates routine operational needs before they disrupt service delivery.",
+      rationale:
+        "Initiative anticipates routine operational needs before they disrupt service delivery.",
     },
     am: {
       q: "የሰኞ ጠዋት የምዝገባ ግፊት ከመጀመሩ በፊት የፕሪንተር ቀለም ማለቁን እና ቅጾች ማነሳቸውን አስተዋሉ። ተነሳሽነትን የሚያሳየው የቱ ነው?",
@@ -438,7 +441,8 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "By avoiding delegation completely",
       ],
       answer: 1,
-      rationale: "Strategic leadership links vision to daily execution through alignment, empowerment, and review.",
+      rationale:
+        "Strategic leadership links vision to daily execution through alignment, empowerment, and review.",
     },
     am: {
       q: "ስትራቴጂካዊ አመራር የዕለታዊ ሥራን ከተቋም ራዕይ ጋር እንዴት ያያይዛል?",
@@ -478,8 +482,8 @@ export const QUESTION_BANK: CompetencyQuestion[] = [
         "የነጥብ መስጫ ላለመጠቀም",
       ],
       answer: 0,
-      rationale:
-        "በተጨባጭ ሁኔታ ውስጥ የታየ ባህሪ አንድ ግለሰብ በተግባር እና በጫና ጊዜ እንዴት እንደሚሠራ ተጨባጭ ማስረጃ ይሰጣል።",
+      rationale: "በተጨባጭ ሁኔታ ውስጥ የታየ ባህሪ አንድ ግለሰብ በተግባር እና በጫና ጊዜ እንዴት እንደሚሠራ ተጨባጭ ማስረጃ ይሰጣል።",
     },
   },
+  ...UNIT_QUESTIONS,
 ];

@@ -50,16 +50,11 @@ export function requiresPremiumForCount(count: ExamQuestionCount, isPremium: boo
   return PAYMENTS_ENABLED && count >= PREMIUM_MIN_QUESTIONS && !isPremium;
 }
 
+export const MINI_QUIZ_SIZE = 4;
+
+/** A unit check asks only about its own unit; it never borrows questions from other units. */
 export function buildMiniQuizQuestions(unitId: string): CompetencyQuestion[] {
-  const unitQs = QUESTION_BANK.filter((q) => q.unitId === unitId);
-  const pool: CompetencyQuestion[] = [...unitQs];
-  for (const q of QUESTION_BANK) {
-    if (pool.length >= 4) break;
-    if (!pool.some((item) => item.id === q.id)) {
-      pool.push(q);
-    }
-  }
-  return pool.slice(0, 4);
+  return QUESTION_BANK.filter((q) => q.unitId === unitId).slice(0, MINI_QUIZ_SIZE);
 }
 
 export function evaluateMiniQuiz(

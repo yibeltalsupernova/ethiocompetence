@@ -14,9 +14,25 @@ import {
 } from "@/lib/ethiocivil-engine";
 
 describe("EthioCivil Prep domain & security rules", () => {
-  it("ships all 16 framework units and 16 bilingual competency questions", () => {
+  it("ships all 16 framework units with four bilingual questions each", () => {
     expect(FRAMEWORK_UNITS).toHaveLength(16);
-    expect(QUESTION_BANK).toHaveLength(16);
+    expect(QUESTION_BANK).toHaveLength(64);
+    expect(new Set(QUESTION_BANK.map((q) => q.id)).size).toBe(64);
+    for (const q of QUESTION_BANK) {
+      expect(q.am.answer).toBe(q.en.answer);
+    }
+  });
+
+  it("asks each unit check only questions about that unit", () => {
+    for (const unit of FRAMEWORK_UNITS) {
+      const qs = buildMiniQuizQuestions(unit.id);
+      expect(qs).toHaveLength(4);
+      expect(qs.every((q) => q.unitId === unit.id)).toBe(true);
+      expect(qs.every((q) => q.cluster === unit.cluster)).toBe(true);
+    }
+    const first = buildMiniQuizQuestions("p1-u1").map((q) => q.id);
+    const second = buildMiniQuizQuestions("c1-u1").map((q) => q.id);
+    expect(first.some((id) => second.includes(id))).toBe(false);
   });
 
   it("enforces the >70% quiz gate rule (2/4 fails, 3/4 passes)", () => {
