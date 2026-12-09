@@ -20,7 +20,7 @@ jobs:
           npm i @capacitor/core
           npm i -D @capacitor/cli @capacitor/android @capacitor/assets
           if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ]; then
-            npx cap init "EthioCivil Prep" com.yourname.ethiocivil --web-dir=dist
+            npx cap init "EthioCivil Prep" com.yibenova.ethiocivil --web-dir=dist
           fi
       - run: npm run build
       - name: Add Android and sync
