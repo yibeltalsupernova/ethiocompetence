@@ -48,9 +48,25 @@ jobs:
             "webDir": "www"
           }
           EOF
-          if [ -d ../assets ]; then cp -r ../assets ./assets; fi
+          mkdir -p assets
+          if [ -d ../assets ]; then cp -r ../assets/. ./assets/; fi
+          echo "Assets provided:"; ls assets
+          if [ -f assets/icon-only.png ]; then
+            if [ ! -f assets/icon-foreground.png ]; then
+              convert assets/icon-only.png -resize 680x680 -background none -gravity center -extent 1024x1024 assets/icon-foreground.png
+            fi
+            if [ ! -f assets/icon-background.png ]; then
+              convert -size 1024x1024 xc:'#065f46' assets/icon-background.png
+            fi
+            if [ ! -f assets/splash.png ]; then
+              convert -size 2732x2732 xc:'#065f46' \( assets/icon-only.png -resize 900x900 \) -gravity center -composite assets/splash.png
+            fi
+            if [ ! -f assets/splash-dark.png ]; then
+              cp assets/splash.png assets/splash-dark.png
+            fi
+          fi
           npx cap add android
-          if [ -d assets ]; then npx capacitor-assets generate --android; fi
+          npx capacitor-assets generate --android --iconBackgroundColor '#065f46' --splashBackgroundColor '#065f46' --splashBackgroundColorDark '#065f46'
           npx cap sync android
           cat >> android/app/build.gradle <<'GRADLE'
 
