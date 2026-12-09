@@ -39,3 +39,4 @@ use the editor.
 - **Pure quiz & exam domain engine (`src/lib/ethiocivil-engine.ts`)**: Keep quiz-gate evaluation, exam generation, timing, scoring, and Zod input validation in pure functions so rules stay directly unit-testable.
 
 - **Temporary payment pause**: Keep payment availability in a shared browser-safe module; exam access ignores premium while paused, payment UI is unmounted, and all payment server functions reject before accessing records, preserving history for later restoration.
+- **Shuffle at build time in the engine**: Unit checks and exams shuffle question order and answer order when the question list is built (injectable `rng`), permuting both languages together, so screens and scoring keep reading `answer` unchanged.

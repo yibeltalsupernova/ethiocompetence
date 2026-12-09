@@ -52,9 +52,46 @@ export function requiresPremiumForCount(count: ExamQuestionCount, isPremium: boo
 
 export const MINI_QUIZ_SIZE = 4;
 
-/** A unit check asks only about its own unit; it never borrows questions from other units. */
-export function buildMiniQuizQuestions(unitId: string): CompetencyQuestion[] {
-  return QUESTION_BANK.filter((q) => q.unitId === unitId).slice(0, MINI_QUIZ_SIZE);
+export type RandomSource = () => number;
+
+/** Fisher–Yates copy; never mutates the input. */
+export function shuffled<T>(items: readonly T[], rng: RandomSource = Math.random): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+}
+
+/** Reorders the answer choices identically in both languages and moves the answer index with them. */
+export function shuffleQuestionOptions<T extends CompetencyQuestion>(
+  question: T,
+  rng: RandomSource = Math.random,
+): T {
+  const order = shuffled([0, 1, 2, 3], rng);
+  const reorder = (side: CompetencyQuestion["en"]): CompetencyQuestion["en"] => ({
+    ...side,
+    options: order.map((from) => side.options[from]!) as [string, string, string, string],
+    answer: order.indexOf(side.answer),
+  });
+  return { ...question, en: reorder(question.en), am: reorder(question.am) };
+}
+
+/**
+ * A unit check asks only about its own unit; it never borrows questions from other units.
+ * Question order and answer order are reshuffled on every attempt.
+ */
+export function buildMiniQuizQuestions(
+  unitId: string,
+  rng: RandomSource = Math.random,
+): CompetencyQuestion[] {
+  return shuffled(
+    QUESTION_BANK.filter((q) => q.unitId === unitId),
+    rng,
+  )
+    .slice(0, MINI_QUIZ_SIZE)
+    .map((q) => shuffleQuestionOptions(q, rng));
 }
 
 export function evaluateMiniQuiz(
@@ -77,6 +114,7 @@ export function evaluateMiniQuiz(
 export function buildExamQuestions(
   jobTier: JobTier,
   questionCount: ExamQuestionCount,
+  rng: RandomSource = Math.random,
 ): ExamQuestionInstance[] {
   const tierPool =
     jobTier === "All"
@@ -84,10 +122,11 @@ export function buildExamQuestions(
       : QUESTION_BANK.filter((q) => q.tier === jobTier || q.tier === "All");
   const source = tierPool.length > 0 ? tierPool : QUESTION_BANK;
   const questions: ExamQuestionInstance[] = [];
-  for (let i = 0; i < questionCount; i++) {
-    const base = source[i % source.length];
-    if (base) {
-      questions.push({ ...base, instanceIndex: i });
+  // Each pass through the pool is reshuffled, so no question repeats until the pool is used up.
+  while (questions.length < questionCount) {
+    for (const base of shuffled(source, rng)) {
+      if (questions.length >= questionCount) break;
+      questions.push({ ...shuffleQuestionOptions(base, rng), instanceIndex: questions.length });
     }
   }
   return questions;

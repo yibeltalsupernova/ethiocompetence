@@ -11,6 +11,7 @@ import {
   isUnitUnlocked,
   noteInputSchema,
   requiresPremiumForCount,
+  shuffleQuestionOptions,
 } from "@/lib/ethiocivil-engine";
 
 describe("EthioCivil Prep domain & security rules", () => {
@@ -33,6 +34,50 @@ describe("EthioCivil Prep domain & security rules", () => {
     const first = buildMiniQuizQuestions("p1-u1").map((q) => q.id);
     const second = buildMiniQuizQuestions("c1-u1").map((q) => q.id);
     expect(first.some((id) => second.includes(id))).toBe(false);
+  });
+
+  it("reshuffles question order and answer order on every attempt, keeping the right answer", () => {
+    const byId = new Map(QUESTION_BANK.map((q) => [q.id, q]));
+    const seeded = (seed: number) => () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+    const signature = (qs: { id: string; en: { options: string[] } }[]) =>
+      qs.map((q) => `${q.id}:${q.en.options.join("|")}`).join("#");
+
+    const quizRuns = new Set<string>();
+    const examRuns = new Set<string>();
+    for (let seed = 1; seed <= 12; seed++) {
+      const quiz = buildMiniQuizQuestions("p1-u1", seeded(seed));
+      const exam = buildExamQuestions("All", 20, seeded(seed));
+      quizRuns.add(signature(quiz));
+      examRuns.add(signature(exam));
+      for (const q of [...quiz, ...exam]) {
+        const original = byId.get(q.id)!;
+        // Same four choices, and the marked answer is still the original correct text in both languages.
+        expect([...q.en.options].sort()).toEqual([...original.en.options].sort());
+        expect(q.en.options[q.en.answer]).toBe(original.en.options[original.en.answer]);
+        expect(q.am.options[q.am.answer]).toBe(original.am.options[original.am.answer]);
+        expect(q.am.answer).toBe(q.en.answer);
+        q.en.options.forEach((opt, i) => {
+          expect(original.am.options[original.en.options.indexOf(opt)]).toBe(q.am.options[i]);
+        });
+      }
+      expect(new Set(exam.map((q) => q.id)).size).toBe(20);
+    }
+    expect(quizRuns.size).toBeGreaterThan(6);
+    expect(examRuns.size).toBeGreaterThan(6);
+
+    const original = QUESTION_BANK[0]!;
+    shuffleQuestionOptions(original, seeded(3));
+    expect(original.en.answer).toBe(1);
+  });
+
+  it("does not repeat a question in a long exam until the whole pool has been asked", () => {
+    const exam = buildExamQuestions("All", 200);
+    expect(exam).toHaveLength(200);
+    expect(new Set(exam.slice(0, 64).map((q) => q.id)).size).toBe(64);
+    expect(exam.map((q) => q.instanceIndex)).toEqual(exam.map((_, i) => i));
   });
 
   it("enforces the >70% quiz gate rule (2/4 fails, 3/4 passes)", () => {
