@@ -35,7 +35,7 @@ jobs:
           cp www/_shell.html www/index.html
           ls www
 
-      - name: Build Android APK
+            - name: Build Android APK
         run: |
           mkdir shell && cd shell
           npm init -y
@@ -52,8 +52,14 @@ jobs:
           npx cap add android
           if [ -d assets ]; then npx capacitor-assets generate --android; fi
           npx cap sync android
-          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cat >> android/app/build.gradle <<'GRADLE'
 
+          configurations.all {
+              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+          }
+          GRADLE
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: ethiocivil-debug-apk
