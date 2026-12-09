@@ -34,7 +34,8 @@ jobs:
           cp -r "$SRC" www
           cp www/_shell.html www/index.html
           ls www
-
+      - name: Install ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Build Android APK
         run: |
           mkdir shell && cd shell
