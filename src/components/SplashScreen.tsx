@@ -34,7 +34,7 @@ export function SplashScreen() {
         <img src={markAsset.url} alt="" width={220} height={220} fetchPriority="high" />
       </div>
       <p className="splash-name">
-        <b>Ethio</b>Comptence
+        <b>Ethio</b>Competence
       </p>
       <div className="splash-bar">
         <i />
