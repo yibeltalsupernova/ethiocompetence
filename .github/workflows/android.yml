@@ -35,7 +35,7 @@ jobs:
           cp www/_shell.html www/index.html
           ls www
 
-            - name: Build Android APK
+      - name: Build Android APK
         run: |
           mkdir shell && cd shell
           npm init -y
@@ -43,7 +43,7 @@ jobs:
           cp -r ../www ./www
           cat > capacitor.config.json <<'EOF'
           {
-            "appId": "com.yibenova.ethiocivil",
+            "appId": "com.yourname.ethiocivil",
             "appName": "EthioCivil Prep",
             "webDir": "www"
           }
@@ -60,6 +60,7 @@ jobs:
           }
           GRADLE
           cd android && chmod +x gradlew && ./gradlew assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: ethiocivil-debug-apk
