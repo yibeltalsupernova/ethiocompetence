@@ -1,5 +1,5 @@
 const CACHE_NAME = "ethiocivil-prep-shell-v1";
-const SHELL_ASSETS = ["/", "/manifest.webmanifest", "/app-icon.svg", "/favicon.ico"];
+const SHELL_ASSETS = ["/", "/manifest.webmanifest", "/app-icon-192.png", "/favicon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

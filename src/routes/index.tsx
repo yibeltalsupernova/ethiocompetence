@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { FRAMEWORK_UNITS, type ActiveTab } from "@/data/framework";
 import { isUnitUnlocked } from "@/lib/ethiocivil-engine";
 import { useEthioCivilStore } from "@/hooks/use-ethiocivil-store";
+import { useBackButton } from "@/hooks/use-back-button";
 import { OnboardingView } from "@/components/auth/OnboardingView";
 import { StudyTab } from "@/components/study/StudyTab";
 import { ExamTab } from "@/components/exam/ExamTab";
@@ -96,6 +97,16 @@ function EthioCivilApp() {
     store.selectUnit(unitId);
     store.updateState((prev) => ({ ...prev, activeTab: "study" }));
   }
+
+  useBackButton({
+    isHome: !store.state.onboarded || store.state.activeTab === "study",
+    onGoHome: () => store.updateState((prev) => ({ ...prev, activeTab: "study" })),
+    onWarnExit: () =>
+      toast(
+        store.state.prefs.language === "am" ? "ለመውጣት እንደገና ተመለስን ይጫኑ" : "Press back again to exit",
+        { duration: 2000 },
+      ),
+  });
 
   const themeClass =
     store.state.prefs.theme === "dark"

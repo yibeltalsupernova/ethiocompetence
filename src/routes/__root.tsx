@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { SplashScreen, SPLASH_MARK_URL } from "@/components/SplashScreen";
 import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
@@ -108,7 +109,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/app-icon-192.png" },
+      { rel: "preload", as: "image", href: SPLASH_MARK_URL, fetchPriority: "high" },
     ],
   }),
   shellComponent: RootShell,
@@ -156,6 +159,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <SplashScreen />
       <Toaster position="bottom-center" richColors />
     </QueryClientProvider>
   );

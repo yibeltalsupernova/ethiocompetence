@@ -40,3 +40,5 @@ use the editor.
 
 - **Temporary payment pause**: Keep payment availability in a shared browser-safe module; exam access ignores premium while paused, payment UI is unmounted, and all payment server functions reject before accessing records, preserving history for later restoration.
 - **Shuffle at build time in the engine**: Unit checks and exams shuffle question order and answer order when the question list is built (injectable `rng`), permuting both languages together, so screens and scoring keep reading `answer` unchanged.
+- **Back button via one guard history entry (`src/hooks/use-back-button.ts`)**: Tabs are state, not routes, so the main screen keeps a single guard entry (added on first touch, restored with `history.forward()`) and the pure `decideBackAction` picks go-home / warn / exit; never re-push entries on popstate, browsers skip entries added without a touch.
+- **Splash is server-rendered CSS in the root (`src/components/SplashScreen.tsx`)**: It must paint before the app's code loads, so animation lives in `src/styles.css` and the component only times the fade-out.
