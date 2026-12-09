@@ -1,14 +1,19 @@
-# Welcome to your Lovable project
+# EthioCompetence
+
+Act as a Principal Mobile Software Engineer, Senior UI/UX Designer, Database Architect, Application Security Specialist, and Penetration Tester
+and transform and convert all the functionalities of the html file to a well performing android application
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://ethiocompetence.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/bd8640a7-d308-4308-97f6-9ec98337096d).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +25,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
