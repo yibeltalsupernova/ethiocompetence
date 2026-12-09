@@ -42,25 +42,28 @@ jobs:
         run: |
           mkdir shell && cd shell
           npm init -y
-          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
+          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @capacitor/splash-screen
           cp -r ../www ./www
-          cat > capacitor.config.json <<'EOF'
-          {
-            "appId": "com.yibenova.ethiocivil",
-            "appName": "EthioCivil Prep",
-            "webDir": "www"
-          }
-          EOF
           mkdir -p assets
           if [ -d ../assets ]; then cp -r ../assets/. ./assets/; fi
           echo "Assets provided:"; ls assets
+
           BG="#065f46"
           if [ -f assets/icon-only.png ]; then
             ALPHA=$(convert assets/icon-only.png -format '%[fx:p{8,8}.a]' info:)
             if awk "BEGIN{exit !($ALPHA > 0.99)}"; then
               BG="#$(convert assets/icon-only.png -alpha off -format '%[hex:p{8,8}]' info:)"
             fi
-            echo "Background color: $BG"
+          fi
+          echo "Background color: $BG"
+
+          if [ -f assets/splashy.png ]; then
+            echo "Using splashy.png for the splash screen"
+            convert assets/splashy.png -resize 1400x1400 -background "$BG" -gravity center -extent 2732x2732 assets/splash.png
+            cp assets/splash.png assets/splash-dark.png
+          fi
+
+          if [ -f assets/icon-only.png ]; then
             if [ ! -f assets/icon-foreground.png ]; then
               convert assets/icon-only.png -resize 680x680 -background none -gravity center -extent 1024x1024 assets/icon-foreground.png
             fi
@@ -74,9 +77,38 @@ jobs:
               cp assets/splash.png assets/splash-dark.png
             fi
           fi
+
+          cat > capacitor.config.json <<EOF
+          {
+            "appId": "com.yibenova.ethiocivil",
+            "appName": "EthioCivil Prep",
+            "webDir": "www",
+            "backgroundColor": "$BG",
+            "plugins": {
+              "SplashScreen": {
+                "launchShowDuration": 2500,
+                "launchAutoHide": true,
+                "backgroundColor": "$BG",
+                "androidScaleType": "CENTER_INSIDE",
+                "showSpinner": false
+              }
+            }
+          }
+          EOF
+
           npx cap add android
           npx capacitor-assets generate --android --iconBackgroundColor "$BG" --splashBackgroundColor "$BG" --splashBackgroundColorDark "$BG"
           npx cap sync android
+
+          RES=android/app/src/main/res
+          for f in drawable-v24/ic_launcher_foreground.xml drawable/ic_launcher_background.xml; do
+            n=$(basename "$f" .xml)
+            if ! grep -rq "@drawable/$n" "$RES" --include=*.xml; then rm -f "$RES/$f"; fi
+          done
+          echo "Icon files in the build:"
+          ls "$RES" | grep -E "mipmap|drawable" || true
+          cat "$RES/mipmap-anydpi-v26/ic_launcher.xml" || true
+
           cat >> android/app/build.gradle <<'GRADLE'
 
           configurations.all {
