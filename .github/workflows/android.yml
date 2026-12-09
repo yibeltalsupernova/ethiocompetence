@@ -14,22 +14,47 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
       - run: npm install
-      - name: Install and configure Capacitor
+
+      - name: Build static web app
+        run: BUILD_TARGET=android npm run build
+
+      - name: Prepare web assets
         run: |
-          npm i @capacitor/core
-          npm i -D @capacitor/cli @capacitor/android @capacitor/assets
-          if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ]; then
-            npx cap init "EthioCivil Prep" com.yibenova.ethiocivil --web-dir=dist
+          SHELL_FILE=$(find . -name "_shell.html" -not -path "./node_modules/*" | head -1)
+          echo "Found: $SHELL_FILE"
+          if [ -z "$SHELL_FILE" ]; then
+            echo "No _shell.html found. Build output:"
+            find dist .output -maxdepth 3 2>/dev/null | head -60
+            exit 1
           fi
-      - run: npm run build
-      - name: Add Android and sync
+          SRC=$(dirname "$SHELL_FILE")
+          rm -rf www
+          cp -r "$SRC" www
+          cp www/_shell.html www/index.html
+          ls www
+
+      - name: Build Android APK
         run: |
-          if [ ! -d android ]; then npx cap add android; fi
+          mkdir shell && cd shell
+          npm init -y
+          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
+          cp -r ../www ./www
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.yibenova.ethiocivil",
+            "appName": "EthioCivil Prep",
+            "webDir": "www"
+          }
+          EOF
+          if [ -d ../assets ]; then cp -r ../assets ./assets; fi
+          npx cap add android
           if [ -d assets ]; then npx capacitor-assets generate --android; fi
           npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: ethiocivil-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: shell/android/app/build/outputs/apk/debug/app-debug.apk
