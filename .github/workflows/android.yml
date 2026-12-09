@@ -34,8 +34,10 @@ jobs:
           cp -r "$SRC" www
           cp www/_shell.html www/index.html
           ls www
+
       - name: Install ImageMagick
         run: sudo apt-get update && sudo apt-get install -y imagemagick
+
       - name: Build Android APK
         run: |
           mkdir shell && cd shell
@@ -52,22 +54,28 @@ jobs:
           mkdir -p assets
           if [ -d ../assets ]; then cp -r ../assets/. ./assets/; fi
           echo "Assets provided:"; ls assets
+          BG="#065f46"
           if [ -f assets/icon-only.png ]; then
+            ALPHA=$(convert assets/icon-only.png -format '%[fx:p{8,8}.a]' info:)
+            if awk "BEGIN{exit !($ALPHA > 0.99)}"; then
+              BG="#$(convert assets/icon-only.png -alpha off -format '%[hex:p{8,8}]' info:)"
+            fi
+            echo "Background color: $BG"
             if [ ! -f assets/icon-foreground.png ]; then
               convert assets/icon-only.png -resize 680x680 -background none -gravity center -extent 1024x1024 assets/icon-foreground.png
             fi
             if [ ! -f assets/icon-background.png ]; then
-              convert -size 1024x1024 xc:'#065f46' assets/icon-background.png
+              convert -size 1024x1024 "xc:$BG" assets/icon-background.png
             fi
             if [ ! -f assets/splash.png ]; then
-              convert -size 2732x2732 xc:'#065f46' \( assets/icon-only.png -resize 900x900 \) -gravity center -composite assets/splash.png
+              convert -size 2732x2732 "xc:$BG" \( assets/icon-only.png -resize 900x900 \) -gravity center -composite assets/splash.png
             fi
             if [ ! -f assets/splash-dark.png ]; then
               cp assets/splash.png assets/splash-dark.png
             fi
           fi
           npx cap add android
-          npx capacitor-assets generate --android --iconBackgroundColor '#065f46' --splashBackgroundColor '#065f46' --splashBackgroundColorDark '#065f46'
+          npx capacitor-assets generate --android --iconBackgroundColor "$BG" --splashBackgroundColor "$BG" --splashBackgroundColorDark "$BG"
           npx cap sync android
           cat >> android/app/build.gradle <<'GRADLE'
 
