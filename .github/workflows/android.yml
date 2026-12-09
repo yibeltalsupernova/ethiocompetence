@@ -43,7 +43,7 @@ jobs:
           cp -r ../www ./www
           cat > capacitor.config.json <<'EOF'
           {
-            "appId": "com.yourname.ethiocivil",
+            "appId": "com.yibenova.ethiocivil",
             "appName": "EthioCivil Prep",
             "webDir": "www"
           }
