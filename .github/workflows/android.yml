@@ -15,10 +15,18 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm install
+      - name: Install and configure Capacitor
+        run: |
+          npm i @capacitor/core
+          npm i -D @capacitor/cli @capacitor/android @capacitor/assets
+          if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ]; then
+            npx cap init "EthioCivil Prep" com.yourname.ethiocivil --web-dir=dist
+          fi
       - run: npm run build
-      - run: |
+      - name: Add Android and sync
+        run: |
           if [ ! -d android ]; then npx cap add android; fi
-          npx capacitor-assets generate --android
+          if [ -d assets ]; then npx capacitor-assets generate --android; fi
           npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
