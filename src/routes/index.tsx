@@ -15,6 +15,7 @@ import { isUnitUnlocked } from "@/lib/ethiocivil-engine";
 import { useEthioCivilStore } from "@/hooks/use-ethiocivil-store";
 import { useBackButton } from "@/hooks/use-back-button";
 import { OnboardingView } from "@/components/auth/OnboardingView";
+import markAsset from "@/assets/ethio-mark.webp.asset.json";
 import { StudyTab } from "@/components/study/StudyTab";
 import { ExamTab } from "@/components/exam/ExamTab";
 import { SavedTab } from "@/components/saved/SavedTab";
@@ -148,9 +149,13 @@ function EthioCivilApp() {
       >
         <header className="flex h-14 shrink-0 items-center justify-between border-b border-border/70 bg-card px-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-[11px] font-bold text-primary-foreground">
-              ብቃት
-            </span>
+            <img
+              src={markAsset.url}
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 shrink-0 object-contain"
+            />
             <span className="text-[15px] font-bold tracking-tight">{activeTitle}</span>
           </div>
           <div className="flex items-center gap-2">

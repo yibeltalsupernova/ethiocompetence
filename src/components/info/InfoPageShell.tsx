@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import markAsset from "@/assets/ethio-mark.webp.asset.json";
 
 interface InfoPageShellProps {
   title: string;
@@ -20,9 +21,13 @@ export function InfoPageShell({ title, description, children }: InfoPageShellPro
             <ArrowLeft className="h-4 w-4" /> Back to the app
           </Link>
           <div className="flex items-center gap-2 text-sm font-bold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-[11px] text-primary-foreground">
-              ብቃት
-            </span>
+            <img
+              src={markAsset.url}
+              alt=""
+              width={32}
+              height={32}
+              className="h-8 w-8 shrink-0 object-contain"
+            />
             <span className="hidden sm:inline">EthioCivil Prep</span>
           </div>
         </header>

@@ -8,6 +8,8 @@ import type { DailyGoalMin, LanguagePref, ReaderTheme } from "@/data/framework";
 import type { StudyPrefsState } from "@/hooks/use-ethiocivil-store";
 import { Switch } from "@/components/ui/switch";
 import { GoogleSignInButton } from "./GoogleSignInButton";
+import { isNativeApp, startNativeGoogleSignIn } from "@/lib/native-google-auth";
+import markAsset from "@/assets/ethio-mark.webp.asset.json";
 
 interface OnboardingViewProps {
   step: 1 | 2;
@@ -37,6 +39,15 @@ export function OnboardingView({
   async function handleGoogleSignIn() {
     setBusy(true);
     try {
+      if (isNativeApp()) {
+        // Inside the Android app, Google sign-in runs in the phone's browser and returns by deep link.
+        try {
+          await startNativeGoogleSignIn();
+        } catch {
+          toast.error("Sign-in could not open. Please try again.");
+        }
+        return;
+      }
       const result = await lovable.auth.signInWithOAuth("google", {
         redirect_uri: window.location.origin,
       });
@@ -99,9 +110,13 @@ export function OnboardingView({
       <div className="space-y-4 py-2">
         <div className="hero-gradient rounded-2xl border-t-4 border-gold p-5 shadow-sm">
           <div className="mb-3 flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold text-lg font-bold text-gold-foreground">
-              ብቃት
-            </div>
+            <img
+              src={markAsset.url}
+              alt=""
+              width={44}
+              height={44}
+              className="h-11 w-11 shrink-0 object-contain"
+            />
             <div>
               <div className="text-[11px] font-semibold text-gold">
                 FDRE Civil Service · Meskerem 2017

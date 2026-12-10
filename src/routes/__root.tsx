@@ -15,6 +15,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { SplashScreen, SPLASH_MARK_URL } from "@/components/SplashScreen";
 import { supabase } from "@/integrations/supabase/client";
+import { registerNativeAuthListener } from "@/lib/native-google-auth";
+import { toast } from "sonner";
 
 function NotFoundComponent() {
   return (
@@ -153,7 +155,22 @@ function RootComponent() {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
-    return () => subscription.unsubscribe();
+    // Android app only: finish Google sign-in when the phone's browser returns to the app.
+    let stopNativeAuth: (() => void) | undefined;
+    let unmounted = false;
+    void registerNativeAuthListener({
+      onSignedIn: () => void router.navigate({ to: "/" }),
+      onError: (message) => toast.error(message),
+    }).then((stop) => {
+      if (unmounted) stop();
+      else stopNativeAuth = stop;
+    });
+
+    return () => {
+      unmounted = true;
+      stopNativeAuth?.();
+      subscription.unsubscribe();
+    };
   }, [queryClient, router]);
 
   return (
