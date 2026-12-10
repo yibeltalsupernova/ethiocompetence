@@ -80,7 +80,7 @@ jobs:
 
           cat > capacitor.config.json <<EOF
           {
-            "appId": "com.yibenova.ethiocivil",
+            "appId": "com.yourname.ethiocivil",
             "appName": "EthioCompetence",
             "webDir": "www",
             "backgroundColor": "$BG",
@@ -101,13 +101,33 @@ jobs:
           npx cap sync android
 
           RES=android/app/src/main/res
-          for f in drawable-v24/ic_launcher_foreground.xml drawable/ic_launcher_background.xml; do
-            n=$(basename "$f" .xml)
-            if ! grep -rq "@drawable/$n" "$RES" --include=*.xml; then rm -f "$RES/$f"; fi
+          find "$RES" -name 'ic_launcher*' -delete
+          mkdir -p "$RES/mipmap-anydpi-v26" "$RES/values"
+          LEGACY=assets/icon-only.png
+          [ -f "$LEGACY" ] || LEGACY=assets/icon-foreground.png
+          for d in "mdpi 108 48" "hdpi 162 72" "xhdpi 216 96" "xxhdpi 324 144" "xxxhdpi 432 192"; do
+            set -- $d
+            mkdir -p "$RES/mipmap-$1"
+            convert assets/icon-foreground.png -resize ${2}x${2} "$RES/mipmap-$1/ic_launcher_foreground.png"
+            convert "$LEGACY" -background "$BG" -alpha remove -alpha off -resize ${3}x${3} "$RES/mipmap-$1/ic_launcher.png"
+            cp "$RES/mipmap-$1/ic_launcher.png" "$RES/mipmap-$1/ic_launcher_round.png"
           done
-          echo "Icon files in the build:"
-          ls "$RES" | grep -E "mipmap|drawable" || true
-          cat "$RES/mipmap-anydpi-v26/ic_launcher.xml" || true
+          cat > "$RES/values/ic_launcher_background.xml" <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">$BG</color>
+          </resources>
+          EOF
+          cat > "$RES/mipmap-anydpi-v26/ic_launcher.xml" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
+          cp "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+          echo "Launcher icon files in the build:"
+          find "$RES" -name 'ic_launcher*' | sort
 
           cat >> android/app/build.gradle <<'GRADLE'
 
