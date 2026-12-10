@@ -3,7 +3,7 @@ import { NATIVE_AUTH_CALLBACK, parseAuthCallback } from "@/lib/native-google-aut
 
 describe("native Google sign-in callback", () => {
   it("returns to the app's own package scheme", () => {
-    expect(NATIVE_AUTH_CALLBACK).toBe("com.yibenova.ethiocivili://auth/callback");
+    expect(NATIVE_AUTH_CALLBACK).toBe("com.yibenova.ethiocivil://auth/callback");
   });
 
   it("reads tokens from the link fragment", () => {

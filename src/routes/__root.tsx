@@ -87,13 +87,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { title: "EthioCivil Prep / የሲቪል ሰርቪስ ብቃት" },
+      { title: "EthioCompetence / የሲቪል ሰርቪስ ብቃት" },
       {
         name: "description",
         content:
           "Amharic & English study guide, unit checks, and practice exams for the Ethiopian Civil Service Behavioral Competency Framework.",
       },
-      { property: "og:title", content: "EthioCivil Prep / የሲቪል ሰርቪስ ብቃት" },
+      { property: "og:title", content: "EthioCompetence / የሲቪል ሰርቪስ ብቃት" },
       {
         property: "og:description",
         content:

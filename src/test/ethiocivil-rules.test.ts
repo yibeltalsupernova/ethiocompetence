@@ -14,7 +14,7 @@ import {
   shuffleQuestionOptions,
 } from "@/lib/ethiocivil-engine";
 
-describe("EthioCivil Prep domain & security rules", () => {
+describe("EthioCompetence domain & security rules", () => {
   it("ships all 16 framework units with four bilingual questions each", () => {
     expect(FRAMEWORK_UNITS).toHaveLength(16);
     expect(QUESTION_BANK).toHaveLength(64);

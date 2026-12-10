@@ -5,17 +5,17 @@ import { InfoPageShell } from "@/components/info/InfoPageShell";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact us | EthioCivil Prep" },
+      { title: "Contact us | EthioCompetence" },
       {
         name: "description",
         content:
-          "Contact Yibeltal Tegene about EthioCivil Prep by email, phone, or through the NovaSpark website.",
+          "Contact Yibeltal Tegene about EthioCompetence by email, phone, or through the NovaSpark website.",
       },
-      { property: "og:title", content: "Contact us | EthioCivil Prep" },
+      { property: "og:title", content: "Contact us | EthioCompetence" },
       {
         property: "og:description",
         content:
-          "Questions, corrections, or feedback about EthioCivil Prep? Get in touch directly.",
+          "Questions, corrections, or feedback about EthioCompetence? Get in touch directly.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -59,7 +59,7 @@ function ContactPage() {
   return (
     <InfoPageShell
       title="Contact us"
-      description="Questions, corrections, or feedback about EthioCivil Prep? Reach out directly using any of the details below."
+      description="Questions, corrections, or feedback about EthioCompetence? Reach out directly using any of the details below."
     >
       <div className="space-y-3">
         {contactDetails.map((item) => {
@@ -113,7 +113,7 @@ function ContactPage() {
           when something does not display correctly.
         </p>
         <a
-          href="mailto:Yibeltaltegene30@gmail.com?subject=EthioCivil%20Prep%20feedback"
+          href="mailto:Yibeltaltegene30@gmail.com?subject=EthioCompetence%20feedback"
           className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-95"
         >
           <Mail className="h-4 w-4" /> Write an email

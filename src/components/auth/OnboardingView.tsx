@@ -121,7 +121,7 @@ export function OnboardingView({
               <div className="text-[11px] font-semibold text-gold">
                 FDRE Civil Service · Meskerem 2017
               </div>
-              <h1 className="text-xl leading-tight font-bold tracking-tight">EthioCivil Prep</h1>
+              <h1 className="text-xl leading-tight font-bold tracking-tight">EthioCompetence</h1>
               <div className="text-xs font-medium text-brand-hero-muted">
                 የባህርያዊ ብቃት ማዕቀፍ ጥናት እና ፈተና
               </div>

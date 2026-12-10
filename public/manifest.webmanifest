@@ -1,6 +1,6 @@
 {
-  "name": "EthioCivil Prep / የሲቪል ሰርቪስ ብቃት",
-  "short_name": "EthioCivil",
+  "name": "EthioCompetence / የሲቪል ሰርቪስ ብቃት",
+  "short_name": "EthioCompetence",
   "description": "FDRE Civil Service Behavioral Competency Framework study reader, gated unit quizzes, and mock exam simulator.",
   "start_url": "/",
   "scope": "/",

@@ -14,4 +14,4 @@
 - [x] Add the start-up splash screen with the logo mark, and use the mark for the tab and home-screen icons.
 - [x] Back button returns to the home tab; only a second back press on home leaves the app.
 - [x] Google sign-in for the Capacitor Android app (system browser + deep link).
-- [ ] Owner: add `com.yibenova.ethiocivili://auth/callback` to Redirect URLs in Users → Auth settings → Advanced, and register that scheme in the Android project; then test on a phone.
+- [ ] Owner: add `com.yibenova.ethiocivil://auth/callback` to Redirect URLs in Users → Auth settings → Advanced, and register that scheme in the Android project; then test on a phone.

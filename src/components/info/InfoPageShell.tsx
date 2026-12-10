@@ -28,7 +28,7 @@ export function InfoPageShell({ title, description, children }: InfoPageShellPro
               height={32}
               className="h-8 w-8 shrink-0 object-contain"
             />
-            <span className="hidden sm:inline">EthioCivil Prep</span>
+            <span className="hidden sm:inline">EthioCompetence</span>
           </div>
         </header>
 

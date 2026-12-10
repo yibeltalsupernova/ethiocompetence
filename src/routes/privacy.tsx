@@ -5,17 +5,17 @@ import { InfoPageShell } from "@/components/info/InfoPageShell";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy policy | EthioCivil Prep" },
+      { title: "Privacy policy | EthioCompetence" },
       {
         name: "description",
         content:
-          "Learn how EthioCivil Prep handles accounts, study progress, notes, support messages, device storage, and visitor analytics.",
+          "Learn how EthioCompetence handles accounts, study progress, notes, support messages, device storage, and visitor analytics.",
       },
-      { property: "og:title", content: "Privacy policy | EthioCivil Prep" },
+      { property: "og:title", content: "Privacy policy | EthioCompetence" },
       {
         property: "og:description",
         content:
-          "How EthioCivil Prep stores and uses your account, study, and support information.",
+          "How EthioCompetence stores and uses your account, study, and support information.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -37,12 +37,12 @@ function PrivacyPage() {
   return (
     <InfoPageShell
       title="Privacy policy"
-      description="This policy explains what EthioCivil Prep stores, why it is used, and the choices you have. Last updated December 5, 2026."
+      description="This policy explains what EthioCompetence stores, why it is used, and the choices you have. Last updated December 5, 2026."
     >
       <div className="space-y-4">
         <PolicySection title="Who we are">
           <p>
-            EthioCivil Prep is an independent exam preparation guide operated by Yibeltal Tegene. It
+            EthioCompetence is an independent exam preparation guide operated by Yibeltal Tegene. It
             is not affiliated with the Ethiopian Civil Service Commission. For privacy questions,
             email{" "}
             <a

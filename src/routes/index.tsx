@@ -29,7 +29,7 @@ interface BeforeInstallPromptEvent extends Event {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "EthioCivil Prep / የሲቪል ሰርቪስ ብቃት" },
+      { title: "EthioCompetence / የሲቪል ሰርቪስ ብቃት" },
       {
         name: "description",
         content:
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "EthioCivil Prep / የሲቪል ሰርቪስ ብቃት",
+        content: "EthioCompetence / የሲቪል ሰርቪስ ብቃት",
       },
       {
         property: "og:description",
@@ -82,7 +82,7 @@ function EthioCivilApp() {
     const choice = await installPrompt.userChoice;
     if (choice.outcome === "accepted") {
       setInstallPrompt(null);
-      toast.success("EthioCivil Prep installed!");
+      toast.success("EthioCompetence installed!");
     }
   }
 
@@ -125,7 +125,7 @@ function EthioCivilApp() {
   ];
 
   const activeTitle = !store.state.onboarded
-    ? "EthioCivil Prep"
+    ? "EthioCompetence"
     : store.state.activeTab === "study"
       ? lang === "am"
         ? "ጥናት"

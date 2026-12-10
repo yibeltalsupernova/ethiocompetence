@@ -2,7 +2,7 @@ import { Capacitor } from "@capacitor/core";
 import { supabase } from "@/integrations/supabase/client";
 
 /** Android package ID; its scheme is the deep link the system browser returns to. */
-export const NATIVE_APP_ID = "com.yibenova.ethiocivili";
+export const NATIVE_APP_ID = "com.yibenova.ethiocivil";
 export const NATIVE_AUTH_CALLBACK = `${NATIVE_APP_ID}://auth/callback`;
 
 /** Sign-in is started on the published site when the app's pages are bundled inside the Android app. */
