@@ -18,6 +18,8 @@ jobs:
       - run: npm install
       - name: Add Capacitor web plugins
         run: npm i @capacitor/core @capacitor/app @capacitor/browser
+      - name: Add Capacitor web plugins
+        run: npm i @capacitor/core@7 @capacitor/app@7 @capacitor/browser@7
       - name: Build static web app
         run: BUILD_TARGET=android npm run build
 
@@ -43,7 +45,7 @@ jobs:
         run: |
           mkdir shell && cd shell
           npm init -y
-                   npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @capacitor/splash-screen @capacitor/app @capacitor/browser
+                             npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/splash-screen@7 @capacitor/app@7 @capacitor/browser@7 @capacitor/assets
           cp -r ../www ./www
           mkdir -p assets
           if [ -d ../assets ]; then cp -r ../assets/. ./assets/; fi
