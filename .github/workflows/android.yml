@@ -101,7 +101,6 @@ jobs:
                     npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @capacitor/splash-screen @capacitor/app @capacitor/browser
           npx capacitor-assets generate --android --iconBackgroundColor "$BG" --splashBackgroundColor "$BG" --splashBackgroundColorDark "$BG"
           npx cap sync android
-                    echo "ext.androidxBrowserVersion = '1.8.0'" >> android/variables.gradle
           cat >> android/build.gradle <<'GRADLE'
 
           allprojects {
