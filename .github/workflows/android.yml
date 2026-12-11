@@ -101,6 +101,15 @@ jobs:
                     npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @capacitor/splash-screen @capacitor/app @capacitor/browser
           npx capacitor-assets generate --android --iconBackgroundColor "$BG" --splashBackgroundColor "$BG" --splashBackgroundColorDark "$BG"
           npx cap sync android
+                    echo "ext.androidxBrowserVersion = '1.8.0'" >> android/variables.gradle
+          cat >> android/build.gradle <<'GRADLE'
+
+          allprojects {
+              configurations.all {
+                  resolutionStrategy.force 'androidx.browser:browser:1.8.0'
+              }
+          }
+          GRADLE
 
           RES=android/app/src/main/res
           find "$RES" -name 'ic_launcher*' -delete
