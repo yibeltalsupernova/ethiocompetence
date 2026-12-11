@@ -11,7 +11,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 // Only switch to static SPA output when building for Android,
 // so your normal website on Lovable stays unchanged.
-const isAndroid = process.env.BUILD_TARGET === "android";
+const isAndroid = process.env["BUILD_TARGET"] === "android";
 
 export default defineConfig({
   tanstackStart: {
