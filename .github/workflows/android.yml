@@ -24,6 +24,10 @@ jobs:
         run: BUILD_TARGET=android npm run build
 
       - name: Prepare web assets
+                echo "--- images in www ---"
+          find www -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.svg" -o -name "*.webp" \) | head -40
+          echo "--- sw.js ---"
+          head -c 600 www/sw.js
         run: |
           SHELL_FILE=$(find . -name "_shell.html" -not -path "./node_modules/*" | head -1)
           echo "Found: $SHELL_FILE"
